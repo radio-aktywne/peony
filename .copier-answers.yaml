@@ -1,0 +1,14 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: 0.11.0
+_src_path: gh:radio-aktywne/template-app-generic
+accountname: radio-aktywne
+appname: peony
+description: Website content app 📝
+docs: true
+docsurl: https://radio-aktywne.github.io/peony
+envprefix: PEONY
+imagename: apps/peony
+registry: true
+releases: true
+reponame: peony
+repourl: https://github.com/radio-aktywne/peony
