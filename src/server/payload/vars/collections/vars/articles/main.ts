@@ -1,5 +1,7 @@
 import type { CollectionConfig } from "payload";
 
+import { createSlugFields } from "../../../../lib/create-slug-fields";
+
 export const articles = {
   admin: {
     // Use title as document name in admin
@@ -17,6 +19,8 @@ export const articles = {
       required: true,
       type: "text",
     },
+
+    ...createSlugFields({ collection: "articles", source: "title" }).fields,
 
     {
       label: {

@@ -12,6 +12,7 @@ const files = {
     "build/",
     "node_modules/",
     "src/server/payload/migrations/",
+    "src/server/payload/types.ts",
     "src/server/payload/vars/import-map/main.ts",
   ],
   js: ["**/*.js", "**/*.cjs", "**/*.mjs", "**/*.jsx"],
