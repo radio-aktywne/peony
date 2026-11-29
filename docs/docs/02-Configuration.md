@@ -7,6 +7,21 @@ title: Configuration
 
 You can configure the app at runtime using various environment variables:
 
+- `PEONY__JADE__S3__HOST` -
+  host of the S3 API of the jade database
+  (default: `localhost`)
+- `PEONY__JADE__S3__PASSWORD` -
+  password to authenticate with the S3 API of the jade database
+  (default: `password`)
+- `PEONY__JADE__S3__PORT` -
+  port of the S3 API of the jade database
+  (default: `40010`)
+- `PEONY__JADE__S3__SECURE` -
+  whether to use secure connections for the S3 API of the jade database
+  (default: `false`)
+- `PEONY__JADE__S3__USER` -
+  user to authenticate with the S3 API of the jade database
+  (default: `readwrite`)
 - `PEONY__SECRET` -
   secret for signing and encryption
   (default: `XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX`)

@@ -4,6 +4,24 @@ import * as z from "zod";
 export const ConfigSchemas = {
   Config: z
     .object({
+      jade: z
+        .object({
+          s3: z
+            .object({
+              host: z.string().default("localhost"),
+              password: z.string().default("password"),
+              port: z.coerce
+                .number()
+                .min(0)
+                .max(65535)
+                .nullish()
+                .default(40010),
+              secure: z.stringbool().default(false),
+              user: z.string().default("readwrite"),
+            })
+            .prefault({}),
+        })
+        .prefault({}),
       secret: z.string().default("XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"),
       server: z
         .object({
