@@ -13,6 +13,7 @@
   "dependencies": {
     "@payloadcms/db-postgres": "~3.93",
     "@payloadcms/next": "~3.93",
+    "@payloadcms/richtext-lexical": "~3.93",
     "@payloadcms/storage-s3": "~3.93",
     "@payloadcms/translations": "~3.93",
     "@payloadcms/ui": "~3.93",
