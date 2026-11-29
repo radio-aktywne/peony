@@ -1,0 +1,13 @@
+services:
+  peony:
+    build:
+      context: ./
+      network: host
+    environment:
+      - "PEONY__SECRET=${PEONY__SECRET:-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX}"
+      - "PEONY__SERVER__HOST=${PEONY__SERVER__HOST:-0.0.0.0}"
+      - "PEONY__SERVER__PORT=${PEONY__SERVER__PORT:-40000}"
+      - "PEONY__ZIRCON__SQL__HOST=${PEONY__ZIRCON__SQL__HOST:-localhost}"
+      - "PEONY__ZIRCON__SQL__PASSWORD=${PEONY__ZIRCON__SQL__PASSWORD:-password}"
+      - "PEONY__ZIRCON__SQL__PORT=${PEONY__ZIRCON__SQL__PORT:-40020}"
+    network_mode: host
