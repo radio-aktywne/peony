@@ -82,5 +82,8 @@ export default buildConfig({
   typescript: {
     // Disable automatic types generation
     autoGenerate: false,
+
+    // Change default types location
+    outputFile: path.resolve("src/server/payload/types.ts"),
   },
 });

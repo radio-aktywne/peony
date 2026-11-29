@@ -6,7 +6,7 @@
   },
   "dialect": "postgresql",
   "enums": {},
-  "id": "4e4d1cec-5143-4077-bf14-8a48c2bca078",
+  "id": "e7c6f319-4014-419e-965c-df93e3c4919e",
   "policies": {},
   "prevId": "00000000-0000-0000-0000-000000000000",
   "roles": {},
@@ -34,6 +34,12 @@
           "notNull": true,
           "primaryKey": true,
           "type": "serial"
+        },
+        "slug": {
+          "name": "slug",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "varchar"
         },
         "title": {
           "name": "title",
@@ -67,6 +73,21 @@
           "name": "articles_created_at_idx",
           "with": {}
         },
+        "articles_slug_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "slug",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": true,
+          "method": "btree",
+          "name": "articles_slug_idx",
+          "with": {}
+        },
         "articles_updated_at_idx": {
           "columns": [
             {
@@ -85,6 +106,81 @@
       },
       "isRLSEnabled": false,
       "name": "articles",
+      "policies": {},
+      "schema": "",
+      "uniqueConstraints": {}
+    },
+    "public.articles_texts": {
+      "checkConstraints": {},
+      "columns": {
+        "id": {
+          "name": "id",
+          "notNull": true,
+          "primaryKey": true,
+          "type": "serial"
+        },
+        "order": {
+          "name": "order",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "integer"
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "integer"
+        },
+        "path": {
+          "name": "path",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "text": {
+          "name": "text",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "foreignKeys": {
+        "articles_texts_parent_fk": {
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
+          "name": "articles_texts_parent_fk",
+          "onDelete": "cascade",
+          "onUpdate": "no action",
+          "tableFrom": "articles_texts",
+          "tableTo": "articles"
+        }
+      },
+      "indexes": {
+        "articles_texts_order_parent": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "order",
+              "isExpression": false,
+              "nulls": "last"
+            },
+            {
+              "asc": true,
+              "expression": "parent_id",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "articles_texts_order_parent",
+          "with": {}
+        }
+      },
+      "isRLSEnabled": false,
+      "name": "articles_texts",
       "policies": {},
       "schema": "",
       "uniqueConstraints": {}
