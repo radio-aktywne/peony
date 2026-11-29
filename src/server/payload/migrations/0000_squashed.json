@@ -6,7 +6,7 @@
   },
   "dialect": "postgresql",
   "enums": {},
-  "id": "b4364e8b-b61a-498a-9925-0079055c7ea9",
+  "id": "c317fa72-5faf-4ab4-aea8-ab695b2071da",
   "policies": {},
   "prevId": "00000000-0000-0000-0000-000000000000",
   "roles": {},
@@ -33,7 +33,7 @@
           "name": "id",
           "notNull": true,
           "primaryKey": true,
-          "type": "serial"
+          "type": "uuid"
         },
         "slug": {
           "name": "slug",
@@ -129,7 +129,7 @@
           "name": "parent_id",
           "notNull": true,
           "primaryKey": false,
-          "type": "integer"
+          "type": "uuid"
         },
         "path": {
           "name": "path",
@@ -241,7 +241,7 @@
           "name": "id",
           "notNull": true,
           "primaryKey": true,
-          "type": "serial"
+          "type": "uuid"
         },
         "mime_type": {
           "name": "mime_type",
@@ -350,7 +350,7 @@
           "name": "id",
           "notNull": true,
           "primaryKey": true,
-          "type": "serial"
+          "type": "uuid"
         },
         "key": {
           "name": "key",
@@ -404,7 +404,7 @@
           "name": "id",
           "notNull": true,
           "primaryKey": true,
-          "type": "serial"
+          "type": "uuid"
         },
         "updated_at": {
           "default": "now()",
@@ -476,7 +476,7 @@
           "name": "articles_id",
           "notNull": false,
           "primaryKey": false,
-          "type": "integer"
+          "type": "uuid"
         },
         "id": {
           "name": "id",
@@ -488,7 +488,7 @@
           "name": "images_id",
           "notNull": false,
           "primaryKey": false,
-          "type": "integer"
+          "type": "uuid"
         },
         "order": {
           "name": "order",
@@ -500,7 +500,7 @@
           "name": "parent_id",
           "notNull": true,
           "primaryKey": false,
-          "type": "integer"
+          "type": "uuid"
         },
         "path": {
           "name": "path",
@@ -512,7 +512,7 @@
           "name": "users_id",
           "notNull": false,
           "primaryKey": false,
-          "type": "integer"
+          "type": "uuid"
         }
       },
       "compositePrimaryKeys": {},
@@ -672,7 +672,7 @@
           "name": "id",
           "notNull": true,
           "primaryKey": true,
-          "type": "serial"
+          "type": "uuid"
         },
         "name": {
           "name": "name",
@@ -742,7 +742,7 @@
           "name": "id",
           "notNull": true,
           "primaryKey": true,
-          "type": "serial"
+          "type": "uuid"
         },
         "key": {
           "name": "key",
@@ -838,7 +838,7 @@
           "name": "parent_id",
           "notNull": true,
           "primaryKey": false,
-          "type": "integer"
+          "type": "uuid"
         },
         "path": {
           "name": "path",
@@ -850,7 +850,7 @@
           "name": "users_id",
           "notNull": false,
           "primaryKey": false,
-          "type": "integer"
+          "type": "uuid"
         }
       },
       "compositePrimaryKeys": {},
@@ -956,7 +956,7 @@
           "name": "id",
           "notNull": true,
           "primaryKey": true,
-          "type": "serial"
+          "type": "uuid"
         },
         "updated_at": {
           "default": "now()",
