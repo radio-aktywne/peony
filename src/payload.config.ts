@@ -1,11 +1,14 @@
 import { postgresAdapter } from "@payloadcms/db-postgres";
+import { s3Storage } from "@payloadcms/storage-s3";
 import { en } from "@payloadcms/translations/languages/en";
 import { pl } from "@payloadcms/translations/languages/pl";
 import path from "node:path";
 import { buildConfig } from "payload";
 import { openapi } from "payload-oapi";
+import sharp from "sharp";
 
 import packageJson from "../package.json";
+import { createUrl } from "./common/generic/lib/create-url";
 import { loadConfig } from "./server/config/lib/load-config";
 import { payloadCollections } from "./server/payload/vars/collections";
 
@@ -74,6 +77,37 @@ export default buildConfig({
       // Use OpenAPI 3.1 instead of default 3.0
       openapiVersion: "3.1",
     }),
+
+    // Store uploaded files in S3 storage
+    s3Storage({
+      bucket: "default",
+
+      // Store files of every upload collection under its own prefix
+      collections: Object.fromEntries(
+        payloadCollections
+          .filter((collection) => "upload" in collection)
+          .map(({ slug }) => [slug, { prefix: slug }]),
+      ),
+
+      config: {
+        credentials: {
+          accessKeyId: config.jade.s3.user,
+          secretAccessKey: config.jade.s3.password,
+        },
+
+        endpoint: createUrl({
+          host: config.jade.s3.host,
+          port: config.jade.s3.port,
+          scheme: config.jade.s3.secure ? "https" : "http",
+        }).url,
+
+        // Use bucket name in path instead of subdomain
+        forcePathStyle: true,
+
+        // Use default region
+        region: "us-east-1",
+      },
+    }),
   ],
 
   routes: {
@@ -83,6 +117,9 @@ export default buildConfig({
 
   // Use secret for signing and encryption
   secret: config.secret,
+
+  // Use sharp for image processing
+  sharp: sharp,
 
   typescript: {
     // Disable automatic types generation
