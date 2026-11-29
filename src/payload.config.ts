@@ -20,6 +20,11 @@ export default buildConfig({
       // Change default import map location
       importMapFile: path.resolve("src/server/payload/vars/import-map/main.ts"),
     },
+
+    meta: {
+      // Use app name in page titles
+      titleSuffix: `• ${packageJson.name}`,
+    },
   },
 
   collections: payloadCollections,
