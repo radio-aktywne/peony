@@ -27,6 +27,7 @@ import sharp from "sharp";
 import packageJson from "../package.json";
 import { createUrl } from "./common/generic/lib/create-url";
 import { loadConfig } from "./server/config/lib/load-config";
+import { selfFetch } from "./server/payload/plugins/self-fetch";
 import { payloadCollections } from "./server/payload/vars/collections";
 
 const { config } = await loadConfig();
@@ -116,6 +117,9 @@ export default buildConfig({
   },
 
   plugins: [
+    // Allow downloading stored files from the app itself
+    selfFetch({ urls: config.urls.public }),
+
     // Serve OpenAPI specification
     openapi({
       filters: {

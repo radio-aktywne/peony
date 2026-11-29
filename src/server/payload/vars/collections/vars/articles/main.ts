@@ -31,6 +31,24 @@ export const articles = {
     ...createSlugFields({ collection: "articles", source: "title" }).fields,
 
     {
+      // Exclude image types that can't be used in link previews
+      filterOptions: {
+        mimeType: {
+          not_equals: "image/svg+xml",
+        },
+      },
+
+      label: {
+        en: "Cover",
+        pl: "Okładka",
+      },
+
+      name: "cover",
+      relationTo: "images",
+      type: "upload",
+    },
+
+    {
       label: {
         en: "Content",
         pl: "Treść",

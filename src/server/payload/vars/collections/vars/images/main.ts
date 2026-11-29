@@ -29,6 +29,17 @@ export const images = {
   slug: "images",
 
   upload: {
+    // Use smaller versions of images as thumbnails in admin panel
+    adminThumbnail: "thumbnail",
+
+    // Generate smaller versions of images on upload
+    imageSizes: [
+      {
+        name: "thumbnail",
+        width: 300,
+      },
+    ],
+
     // Accept only images
     mimeTypes: ["image/*"],
   },

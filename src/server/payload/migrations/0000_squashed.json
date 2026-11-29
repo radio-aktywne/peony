@@ -6,7 +6,7 @@
   },
   "dialect": "postgresql",
   "enums": {},
-  "id": "12d8bf9f-2b1d-4af4-bf51-47e5c1594d09",
+  "id": "e44738b3-7081-4ca8-acc8-c138ef5d673a",
   "policies": {},
   "prevId": "00000000-0000-0000-0000-000000000000",
   "roles": {},
@@ -21,6 +21,12 @@
           "notNull": true,
           "primaryKey": false,
           "type": "jsonb"
+        },
+        "cover_id": {
+          "name": "cover_id",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "uuid"
         },
         "created_at": {
           "default": "now()",
@@ -56,8 +62,33 @@
         }
       },
       "compositePrimaryKeys": {},
-      "foreignKeys": {},
+      "foreignKeys": {
+        "articles_cover_id_images_id_fk": {
+          "columnsFrom": ["cover_id"],
+          "columnsTo": ["id"],
+          "name": "articles_cover_id_images_id_fk",
+          "onDelete": "set null",
+          "onUpdate": "no action",
+          "tableFrom": "articles",
+          "tableTo": "images"
+        }
+      },
       "indexes": {
+        "articles_cover_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "cover_id",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "articles_cover_idx",
+          "with": {}
+        },
         "articles_created_at_idx": {
           "columns": [
             {
@@ -256,6 +287,42 @@
           "primaryKey": false,
           "type": "varchar"
         },
+        "sizes_thumbnail_filename": {
+          "name": "sizes_thumbnail_filename",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "sizes_thumbnail_filesize": {
+          "name": "sizes_thumbnail_filesize",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "numeric"
+        },
+        "sizes_thumbnail_height": {
+          "name": "sizes_thumbnail_height",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "numeric"
+        },
+        "sizes_thumbnail_mime_type": {
+          "name": "sizes_thumbnail_mime_type",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "sizes_thumbnail_url": {
+          "name": "sizes_thumbnail_url",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "sizes_thumbnail_width": {
+          "name": "sizes_thumbnail_width",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "numeric"
+        },
         "thumbnail_u_r_l": {
           "name": "thumbnail_u_r_l",
           "notNull": false,
@@ -313,6 +380,21 @@
           "isUnique": true,
           "method": "btree",
           "name": "images_filename_idx",
+          "with": {}
+        },
+        "images_sizes_thumbnail_sizes_thumbnail_filename_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "sizes_thumbnail_filename",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "images_sizes_thumbnail_sizes_thumbnail_filename_idx",
           "with": {}
         },
         "images_updated_at_idx": {
