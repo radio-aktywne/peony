@@ -1,4 +1,21 @@
 import { postgresAdapter } from "@payloadcms/db-postgres";
+import {
+  BlockquoteFeature,
+  BoldFeature,
+  FixedToolbarFeature,
+  HeadingFeature,
+  HorizontalRuleFeature,
+  InlineToolbarFeature,
+  ItalicFeature,
+  lexicalEditor,
+  LinkFeature,
+  OrderedListFeature,
+  ParagraphFeature,
+  StrikethroughFeature,
+  UnderlineFeature,
+  UnorderedListFeature,
+  UploadFeature,
+} from "@payloadcms/richtext-lexical";
 import { s3Storage } from "@payloadcms/storage-s3";
 import { en } from "@payloadcms/translations/languages/en";
 import { pl } from "@payloadcms/translations/languages/pl";
@@ -46,6 +63,43 @@ export default buildConfig({
       port: config.zircon.sql.port,
       user: "user",
     },
+  }),
+
+  // Use rich text editor with selected features
+  editor: lexicalEditor({
+    features: [
+      // Show toolbar above editor
+      FixedToolbarFeature(),
+
+      // Show toolbar next to selected text
+      InlineToolbarFeature(),
+
+      ParagraphFeature(),
+
+      HeadingFeature({
+        // Leave top-level heading for page titles
+        enabledHeadingSizes: ["h2", "h3", "h4"],
+      }),
+
+      BoldFeature(),
+      ItalicFeature(),
+      UnderlineFeature(),
+      StrikethroughFeature(),
+      UnorderedListFeature(),
+      OrderedListFeature(),
+      BlockquoteFeature(),
+      HorizontalRuleFeature(),
+
+      LinkFeature({
+        // Allow internal links only to selected collections
+        enabledCollections: ["articles"],
+      }),
+
+      UploadFeature({
+        // Allow uploads only from selected collections
+        enabledCollections: ["images"],
+      }),
+    ],
   }),
 
   graphQL: {

@@ -4,8 +4,16 @@ import { createSlugFields } from "../../../../lib/create-slug-fields";
 
 export const articles = {
   admin: {
+    // Show only selected columns in list view by default
+    defaultColumns: ["title", "slug", "updatedAt"],
+
     // Use title as document name in admin
     useAsTitle: "title",
+  },
+
+  // Return only selected fields when populated in other documents
+  defaultPopulate: {
+    slug: true,
   },
 
   fields: [
@@ -30,7 +38,7 @@ export const articles = {
 
       name: "content",
       required: true,
-      type: "textarea",
+      type: "richText",
     },
   ],
 

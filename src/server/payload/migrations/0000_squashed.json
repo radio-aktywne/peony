@@ -6,7 +6,7 @@
   },
   "dialect": "postgresql",
   "enums": {},
-  "id": "c317fa72-5faf-4ab4-aea8-ab695b2071da",
+  "id": "12d8bf9f-2b1d-4af4-bf51-47e5c1594d09",
   "policies": {},
   "prevId": "00000000-0000-0000-0000-000000000000",
   "roles": {},
@@ -20,7 +20,7 @@
           "name": "content",
           "notNull": true,
           "primaryKey": false,
-          "type": "varchar"
+          "type": "jsonb"
         },
         "created_at": {
           "default": "now()",
