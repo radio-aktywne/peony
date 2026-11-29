@@ -2,7 +2,7 @@ import type { CollectionSlug, Field } from "payload";
 
 export type SluggedDocument = {
   [key: string]: unknown;
-  id: number | string;
+  id: string;
   previousSlugs?: null | string[];
   slug?: string;
 };

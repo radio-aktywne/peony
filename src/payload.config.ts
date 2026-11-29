@@ -33,6 +33,9 @@ export default buildConfig({
   collections: payloadCollections,
 
   db: postgresAdapter({
+    // Use unguessable time-ordered UUIDs as IDs
+    idType: "uuidv7",
+
     // Change default migrations directory
     migrationDir: path.resolve("src/server/payload/migrations"),
 
