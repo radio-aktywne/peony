@@ -29,6 +29,16 @@ export const ConfigSchemas = {
           port: z.coerce.number().min(0).max(65535).default(40000),
         })
         .prefault({}),
+      urls: z
+        .object({
+          public: z
+            .preprocess(
+              (value) => (typeof value === "string" ? value.split(",") : value),
+              z.array(z.url({ protocol: /^https?$/ })),
+            )
+            .default(["http://localhost:40000", "http://127.0.0.1:40000"]),
+        })
+        .prefault({}),
       zircon: z
         .object({
           sql: z
