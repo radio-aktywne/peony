@@ -5,20 +5,400 @@
     "tables": {}
   },
   "dialect": "postgresql",
-  "enums": {},
-  "id": "e44738b3-7081-4ca8-acc8-c138ef5d673a",
+  "enums": {
+    "public.enum__articles_v_version_status": {
+      "name": "enum__articles_v_version_status",
+      "schema": "public",
+      "values": ["draft", "published"]
+    },
+    "public.enum_articles_status": {
+      "name": "enum_articles_status",
+      "schema": "public",
+      "values": ["draft", "published"]
+    }
+  },
+  "id": "6ba1d78f-67c5-49ab-b3de-a00d8b9aa229",
   "policies": {},
   "prevId": "00000000-0000-0000-0000-000000000000",
   "roles": {},
   "schemas": {},
   "sequences": {},
   "tables": {
+    "public._articles_v": {
+      "checkConstraints": {},
+      "columns": {
+        "autosave": {
+          "name": "autosave",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "boolean"
+        },
+        "created_at": {
+          "default": "now()",
+          "name": "created_at",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        },
+        "id": {
+          "name": "id",
+          "notNull": true,
+          "primaryKey": true,
+          "type": "uuid"
+        },
+        "latest": {
+          "name": "latest",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "boolean"
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "uuid"
+        },
+        "updated_at": {
+          "default": "now()",
+          "name": "updated_at",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        },
+        "version__status": {
+          "default": "'draft'",
+          "name": "version__status",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "enum__articles_v_version_status",
+          "typeSchema": "public"
+        },
+        "version_content": {
+          "name": "version_content",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "jsonb"
+        },
+        "version_cover_id": {
+          "name": "version_cover_id",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "uuid"
+        },
+        "version_created_at": {
+          "name": "version_created_at",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        },
+        "version_published_at": {
+          "name": "version_published_at",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        },
+        "version_slug": {
+          "name": "version_slug",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "version_title": {
+          "name": "version_title",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "version_updated_at": {
+          "name": "version_updated_at",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "foreignKeys": {
+        "_articles_v_parent_id_articles_id_fk": {
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
+          "name": "_articles_v_parent_id_articles_id_fk",
+          "onDelete": "set null",
+          "onUpdate": "no action",
+          "tableFrom": "_articles_v",
+          "tableTo": "articles"
+        },
+        "_articles_v_version_cover_id_images_id_fk": {
+          "columnsFrom": ["version_cover_id"],
+          "columnsTo": ["id"],
+          "name": "_articles_v_version_cover_id_images_id_fk",
+          "onDelete": "set null",
+          "onUpdate": "no action",
+          "tableFrom": "_articles_v",
+          "tableTo": "images"
+        }
+      },
+      "indexes": {
+        "_articles_v_autosave_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "autosave",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_articles_v_autosave_idx",
+          "with": {}
+        },
+        "_articles_v_created_at_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "created_at",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_articles_v_created_at_idx",
+          "with": {}
+        },
+        "_articles_v_latest_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "latest",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_articles_v_latest_idx",
+          "with": {}
+        },
+        "_articles_v_parent_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "parent_id",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_articles_v_parent_idx",
+          "with": {}
+        },
+        "_articles_v_updated_at_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "updated_at",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_articles_v_updated_at_idx",
+          "with": {}
+        },
+        "_articles_v_version_version__status_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "version__status",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_articles_v_version_version__status_idx",
+          "with": {}
+        },
+        "_articles_v_version_version_cover_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "version_cover_id",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_articles_v_version_version_cover_idx",
+          "with": {}
+        },
+        "_articles_v_version_version_created_at_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "version_created_at",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_articles_v_version_version_created_at_idx",
+          "with": {}
+        },
+        "_articles_v_version_version_published_at_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "version_published_at",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_articles_v_version_version_published_at_idx",
+          "with": {}
+        },
+        "_articles_v_version_version_slug_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "version_slug",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_articles_v_version_version_slug_idx",
+          "with": {}
+        },
+        "_articles_v_version_version_updated_at_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "version_updated_at",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_articles_v_version_version_updated_at_idx",
+          "with": {}
+        }
+      },
+      "isRLSEnabled": false,
+      "name": "_articles_v",
+      "policies": {},
+      "schema": "",
+      "uniqueConstraints": {}
+    },
+    "public._articles_v_texts": {
+      "checkConstraints": {},
+      "columns": {
+        "id": {
+          "name": "id",
+          "notNull": true,
+          "primaryKey": true,
+          "type": "serial"
+        },
+        "order": {
+          "name": "order",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "integer"
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "uuid"
+        },
+        "path": {
+          "name": "path",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "text": {
+          "name": "text",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "foreignKeys": {
+        "_articles_v_texts_parent_fk": {
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
+          "name": "_articles_v_texts_parent_fk",
+          "onDelete": "cascade",
+          "onUpdate": "no action",
+          "tableFrom": "_articles_v_texts",
+          "tableTo": "_articles_v"
+        }
+      },
+      "indexes": {
+        "_articles_v_texts_order_parent": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "order",
+              "isExpression": false,
+              "nulls": "last"
+            },
+            {
+              "asc": true,
+              "expression": "parent_id",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_articles_v_texts_order_parent",
+          "with": {}
+        }
+      },
+      "isRLSEnabled": false,
+      "name": "_articles_v_texts",
+      "policies": {},
+      "schema": "",
+      "uniqueConstraints": {}
+    },
     "public.articles": {
       "checkConstraints": {},
       "columns": {
+        "_status": {
+          "default": "'draft'",
+          "name": "_status",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "enum_articles_status",
+          "typeSchema": "public"
+        },
         "content": {
           "name": "content",
-          "notNull": true,
+          "notNull": false,
           "primaryKey": false,
           "type": "jsonb"
         },
@@ -41,15 +421,21 @@
           "primaryKey": true,
           "type": "uuid"
         },
+        "published_at": {
+          "name": "published_at",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        },
         "slug": {
           "name": "slug",
-          "notNull": true,
+          "notNull": false,
           "primaryKey": false,
           "type": "varchar"
         },
         "title": {
           "name": "title",
-          "notNull": true,
+          "notNull": false,
           "primaryKey": false,
           "type": "varchar"
         },
@@ -74,6 +460,21 @@
         }
       },
       "indexes": {
+        "articles__status_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "_status",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "articles__status_idx",
+          "with": {}
+        },
         "articles_cover_idx": {
           "columns": [
             {
@@ -102,6 +503,21 @@
           "isUnique": false,
           "method": "btree",
           "name": "articles_created_at_idx",
+          "with": {}
+        },
+        "articles_published_at_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "published_at",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "articles_published_at_idx",
           "with": {}
         },
         "articles_slug_idx": {

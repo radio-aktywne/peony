@@ -134,6 +134,10 @@ export interface Article {
    */
   slug: string;
   previousSlugs?: string[] | null;
+  /**
+   * Set automatically when first published, but can be changed
+   */
+  publishedAt?: string | null;
   cover?: (string | null) | Image;
   content: {
     root: {
@@ -152,6 +156,7 @@ export interface Article {
   };
   updatedAt: string;
   createdAt: string;
+  _status?: ("draft" | "published") | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -280,10 +285,12 @@ export interface ArticlesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   previousSlugs?: T;
+  publishedAt?: T;
   cover?: T;
   content?: T;
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
