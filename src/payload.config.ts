@@ -34,6 +34,9 @@ const { config } = await loadConfig();
 
 export default buildConfig({
   admin: {
+    // Format dates according to the language
+    dateFormat: "PPP, p",
+
     importMap: {
       // Disable automatic import map generation
       autoGenerate: false,

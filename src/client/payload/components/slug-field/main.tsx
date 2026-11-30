@@ -18,7 +18,6 @@ export function SlugField({ source, ...input }: SlugFieldInput) {
     if (sourceValue === previousSourceValue.current) return;
     previousSourceValue.current = sourceValue;
 
-    // Follow the source field only while the slug is empty or was generated
     if (value && value !== generatedSlug.current) return;
 
     const { slug } = createSlug({

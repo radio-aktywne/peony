@@ -1,11 +1,12 @@
 import type { CollectionConfig } from "payload";
 
-import { createSlugFields } from "../../../../lib/create-slug-fields";
+import { publishedAtField } from "../../../../fields/published-at";
+import { slugFields } from "../../../../fields/slug";
 
 export const articles = {
   admin: {
     // Show only selected columns in list view by default
-    defaultColumns: ["title", "slug", "updatedAt"],
+    defaultColumns: ["title", "slug", "_status", "updatedAt"],
 
     // Use title as document name in admin
     useAsTitle: "title",
@@ -28,7 +29,9 @@ export const articles = {
       type: "text",
     },
 
-    ...createSlugFields({ collection: "articles", source: "title" }).fields,
+    ...slugFields({ collection: "articles", source: "title" }),
+
+    publishedAtField(),
 
     {
       // Exclude image types that can't be used in link previews
@@ -73,4 +76,12 @@ export const articles = {
   },
 
   slug: "articles",
+
+  versions: {
+    // Allow saving changes as drafts before publishing
+    drafts: {
+      // Save drafts automatically while editing
+      autosave: true,
+    },
+  },
 } satisfies CollectionConfig;
