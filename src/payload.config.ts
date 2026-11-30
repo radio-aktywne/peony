@@ -22,15 +22,35 @@ import { pl } from "@payloadcms/translations/languages/pl";
 import path from "node:path";
 import { buildConfig } from "payload";
 import { openapi } from "payload-oapi";
+import { Pool } from "pg";
 import sharp from "sharp";
 
 import packageJson from "../package.json";
 import { createUrl } from "./common/generic/lib/create-url";
 import { loadConfig } from "./server/config/lib/load-config";
+import { lockJobs } from "./server/payload/lib/lock-jobs";
 import { selfFetch } from "./server/payload/plugins/self-fetch";
 import { payloadCollections } from "./server/payload/vars/collections";
 
 const { config } = await loadConfig();
+
+const zirconConnection = {
+  database: "database",
+  host: config.zircon.sql.host,
+  password: config.zircon.sql.password,
+  port: config.zircon.sql.port,
+  user: "user",
+};
+
+const jobsLockPool = new Pool({
+  ...zirconConnection,
+
+  // Never close the connection, so that the lock is kept
+  idleTimeoutMillis: 0,
+
+  // Hold the lock on a single connection
+  max: 1,
+});
 
 export default buildConfig({
   admin: {
@@ -70,13 +90,7 @@ export default buildConfig({
     // Change default migrations directory
     migrationDir: path.resolve("src/server/payload/migrations"),
 
-    pool: {
-      database: "database",
-      host: config.zircon.sql.host,
-      password: config.zircon.sql.password,
-      port: config.zircon.sql.port,
-      user: "user",
-    },
+    pool: zirconConnection,
   }),
 
   // Use rich text editor with selected features
@@ -126,6 +140,22 @@ export default buildConfig({
     supportedLanguages: {
       en: en,
       pl: pl,
+    },
+  },
+
+  jobs: {
+    // Run queued jobs automatically
+    autoRun: [
+      {
+        // Run jobs from every queue
+        allQueues: true,
+      },
+    ],
+
+    // Run jobs only in one instance at a time
+    shouldAutoRun: async () => {
+      const { locked } = await lockJobs({ pool: jobsLockPool });
+      return locked;
     },
   },
 

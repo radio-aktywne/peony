@@ -88,6 +88,12 @@ export const articles = {
     drafts: {
       // Save drafts automatically while editing
       autosave: true,
+
+      // Allow scheduling publishing and unpublishing
+      schedulePublish: {
+        // Format times according to the language
+        timeFormat: "p",
+      },
     },
   },
 } satisfies CollectionConfig;

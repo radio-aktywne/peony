@@ -15,9 +15,24 @@
       "name": "enum_articles_status",
       "schema": "public",
       "values": ["draft", "published"]
+    },
+    "public.enum_payload_jobs_log_state": {
+      "name": "enum_payload_jobs_log_state",
+      "schema": "public",
+      "values": ["failed", "succeeded"]
+    },
+    "public.enum_payload_jobs_log_task_slug": {
+      "name": "enum_payload_jobs_log_task_slug",
+      "schema": "public",
+      "values": ["inline", "schedulePublish"]
+    },
+    "public.enum_payload_jobs_task_slug": {
+      "name": "enum_payload_jobs_task_slug",
+      "schema": "public",
+      "values": ["inline", "schedulePublish"]
     }
   },
-  "id": "0eda1271-5ba1-4da9-a0d1-1d672aa8d5ef",
+  "id": "2ed3ad01-4a7e-4f9b-835a-2a7491aa42ae",
   "policies": {},
   "prevId": "00000000-0000-0000-0000-000000000000",
   "roles": {},
@@ -831,6 +846,356 @@
       },
       "isRLSEnabled": false,
       "name": "images",
+      "policies": {},
+      "schema": "",
+      "uniqueConstraints": {}
+    },
+    "public.payload_jobs": {
+      "checkConstraints": {},
+      "columns": {
+        "completed_at": {
+          "name": "completed_at",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        },
+        "created_at": {
+          "default": "now()",
+          "name": "created_at",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        },
+        "error": {
+          "name": "error",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "jsonb"
+        },
+        "has_error": {
+          "default": false,
+          "name": "has_error",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "boolean"
+        },
+        "id": {
+          "name": "id",
+          "notNull": true,
+          "primaryKey": true,
+          "type": "uuid"
+        },
+        "input": {
+          "name": "input",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "jsonb"
+        },
+        "processing": {
+          "default": false,
+          "name": "processing",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "boolean"
+        },
+        "queue": {
+          "default": "'default'",
+          "name": "queue",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "task_slug": {
+          "name": "task_slug",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "enum_payload_jobs_task_slug",
+          "typeSchema": "public"
+        },
+        "total_tried": {
+          "default": 0,
+          "name": "total_tried",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "numeric"
+        },
+        "updated_at": {
+          "default": "now()",
+          "name": "updated_at",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        },
+        "wait_until": {
+          "name": "wait_until",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "foreignKeys": {},
+      "indexes": {
+        "payload_jobs_completed_at_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "completed_at",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "payload_jobs_completed_at_idx",
+          "with": {}
+        },
+        "payload_jobs_created_at_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "created_at",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "payload_jobs_created_at_idx",
+          "with": {}
+        },
+        "payload_jobs_has_error_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "has_error",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "payload_jobs_has_error_idx",
+          "with": {}
+        },
+        "payload_jobs_processing_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "processing",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "payload_jobs_processing_idx",
+          "with": {}
+        },
+        "payload_jobs_queue_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "queue",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "payload_jobs_queue_idx",
+          "with": {}
+        },
+        "payload_jobs_task_slug_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "task_slug",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "payload_jobs_task_slug_idx",
+          "with": {}
+        },
+        "payload_jobs_total_tried_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "total_tried",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "payload_jobs_total_tried_idx",
+          "with": {}
+        },
+        "payload_jobs_updated_at_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "updated_at",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "payload_jobs_updated_at_idx",
+          "with": {}
+        },
+        "payload_jobs_wait_until_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "wait_until",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "payload_jobs_wait_until_idx",
+          "with": {}
+        }
+      },
+      "isRLSEnabled": false,
+      "name": "payload_jobs",
+      "policies": {},
+      "schema": "",
+      "uniqueConstraints": {}
+    },
+    "public.payload_jobs_log": {
+      "checkConstraints": {},
+      "columns": {
+        "_order": {
+          "name": "_order",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "integer"
+        },
+        "_parent_id": {
+          "name": "_parent_id",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "uuid"
+        },
+        "completed_at": {
+          "name": "completed_at",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        },
+        "error": {
+          "name": "error",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "jsonb"
+        },
+        "executed_at": {
+          "name": "executed_at",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        },
+        "id": {
+          "name": "id",
+          "notNull": true,
+          "primaryKey": true,
+          "type": "varchar"
+        },
+        "input": {
+          "name": "input",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "jsonb"
+        },
+        "output": {
+          "name": "output",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "jsonb"
+        },
+        "state": {
+          "name": "state",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "enum_payload_jobs_log_state",
+          "typeSchema": "public"
+        },
+        "task_i_d": {
+          "name": "task_i_d",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "task_slug": {
+          "name": "task_slug",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "enum_payload_jobs_log_task_slug",
+          "typeSchema": "public"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "foreignKeys": {
+        "payload_jobs_log_parent_id_fk": {
+          "columnsFrom": ["_parent_id"],
+          "columnsTo": ["id"],
+          "name": "payload_jobs_log_parent_id_fk",
+          "onDelete": "cascade",
+          "onUpdate": "no action",
+          "tableFrom": "payload_jobs_log",
+          "tableTo": "payload_jobs"
+        }
+      },
+      "indexes": {
+        "payload_jobs_log_order_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "_order",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "payload_jobs_log_order_idx",
+          "with": {}
+        },
+        "payload_jobs_log_parent_id_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "_parent_id",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "payload_jobs_log_parent_id_idx",
+          "with": {}
+        }
+      },
+      "isRLSEnabled": false,
+      "name": "payload_jobs_log",
       "policies": {},
       "schema": "",
       "uniqueConstraints": {}
