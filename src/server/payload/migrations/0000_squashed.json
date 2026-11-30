@@ -17,7 +17,7 @@
       "values": ["draft", "published"]
     }
   },
-  "id": "6ba1d78f-67c5-49ab-b3de-a00d8b9aa229",
+  "id": "0eda1271-5ba1-4da9-a0d1-1d672aa8d5ef",
   "policies": {},
   "prevId": "00000000-0000-0000-0000-000000000000",
   "roles": {},
@@ -1010,7 +1010,7 @@
           "name": "users_id",
           "notNull": false,
           "primaryKey": false,
-          "type": "uuid"
+          "type": "varchar"
         }
       },
       "compositePrimaryKeys": {},
@@ -1348,7 +1348,7 @@
           "name": "users_id",
           "notNull": false,
           "primaryKey": false,
-          "type": "uuid"
+          "type": "varchar"
         }
       },
       "compositePrimaryKeys": {},
@@ -1454,7 +1454,19 @@
           "name": "id",
           "notNull": true,
           "primaryKey": true,
-          "type": "uuid"
+          "type": "varchar"
+        },
+        "name": {
+          "name": "name",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "picture": {
+          "name": "picture",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
         },
         "updated_at": {
           "default": "now()",

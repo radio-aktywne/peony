@@ -7,6 +7,21 @@ title: Configuration
 
 You can configure the app at runtime using various environment variables:
 
+- `PEONY__DEBUG` -
+  enable debug mode
+  (default: `true`)
+- `PEONY__IDENTITY__USERS__DEBUG__ID` -
+  identifier of the debug user
+  (default: `debug`)
+- `PEONY__IDENTITY__USERS__DEBUG__TRAITS__LOCALES__PREFERRED` -
+  preferred locale of the debug user
+  (default: ``)
+- `PEONY__IDENTITY__USERS__DEBUG__TRAITS__NAMES__DISPLAY` -
+  display name of the debug user
+  (default: `Debug User`)
+- `PEONY__IDENTITY__USERS__DEBUG__TRAITS__PICTURES__PROFILE__URL` -
+  profile picture URL of the debug user
+  (default: ``)
 - `PEONY__JADE__S3__HOST` -
   host of the S3 API of the jade database
   (default: `localhost`)

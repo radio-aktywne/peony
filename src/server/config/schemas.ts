@@ -4,6 +4,49 @@ import * as z from "zod";
 export const ConfigSchemas = {
   Config: z
     .object({
+      debug: z.stringbool().default(true),
+      identity: z
+        .object({
+          users: z
+            .object({
+              debug: z
+                .object({
+                  id: z.string().default("debug"),
+                  traits: z
+                    .object({
+                      locales: z
+                        .object({
+                          preferred: z
+                            .string()
+                            .nullish()
+                            .transform((value) => value ?? undefined),
+                        })
+                        .optional(),
+                      names: z
+                        .object({
+                          display: z.string().default("Debug User"),
+                        })
+                        .prefault({}),
+                      pictures: z
+                        .object({
+                          profile: z
+                            .object({
+                              url: z
+                                .url()
+                                .nullish()
+                                .transform((value) => value ?? undefined),
+                            })
+                            .optional(),
+                        })
+                        .optional(),
+                    })
+                    .prefault({}),
+                })
+                .prefault({}),
+            })
+            .prefault({}),
+        })
+        .prefault({}),
       jade: z
         .object({
           s3: z
