@@ -1,17 +1,12 @@
 import type { AuthStrategy } from "payload";
 
-import { getUser } from "../../../../../identity/lib/get-user";
-import { state } from "../../../../../state/vars/state";
+import { resolveUser } from "../../../../../identity/lib/resolve-user";
 import { syncUser } from "./utils";
 
 export const headersStrategy = {
   // Authenticate requests with users from identity headers
   authenticate: async ({ headers, payload }) => {
-    const { user: resolvedUser } = await getUser({ headers: headers });
-    const fallbackUser = state.current.config.debug
-      ? state.current.config.identity.users.debug
-      : null;
-    const identityUser = resolvedUser ?? fallbackUser;
+    const { user: identityUser } = await resolveUser({ headers: headers });
 
     if (!identityUser) return { user: null };
 
