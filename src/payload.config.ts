@@ -34,6 +34,11 @@ const { config } = await loadConfig();
 
 export default buildConfig({
   admin: {
+    // Show profile pictures of users
+    avatar: {
+      Component: "/src/client/payload/components/avatar#Avatar",
+    },
+
     // Format dates according to the language
     dateFormat: "PPP, p",
 
@@ -48,6 +53,11 @@ export default buildConfig({
     meta: {
       // Use app name in page titles
       titleSuffix: `• ${packageJson.name}`,
+    },
+
+    routes: {
+      // Change default logout route
+      logout: "/auth/logout",
     },
   },
 

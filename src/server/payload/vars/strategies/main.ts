@@ -1,3 +1,3 @@
-import { staticStrategy } from "./vars/static";
+import { headersStrategy } from "./vars/headers";
 
-export const payloadStrategies = [staticStrategy];
+export const payloadStrategies = [headersStrategy];

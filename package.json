@@ -18,6 +18,7 @@
     "@payloadcms/translations": "~3.93",
     "@payloadcms/ui": "~3.93",
     "es-toolkit": "~1.52",
+    "flat": "~6.0",
     "next": "16.3.8",
     "payload": "~3.93",
     "payload-oapi": "~0.3",
@@ -26,6 +27,7 @@
     "server-only": "~0.0",
     "sharp": "~0.35",
     "slugify": "~1.6",
+    "valtio": "~2.3",
     "zod": "~4.3",
     "zod-config": "~1.4"
   },

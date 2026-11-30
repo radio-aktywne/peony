@@ -195,6 +195,8 @@ export interface Image {
  */
 export interface User {
   id: string;
+  name: string;
+  picture?: string | null;
   updatedAt: string;
   createdAt: string;
   collection: "users";
@@ -331,6 +333,9 @@ export interface ImagesSelect<T extends boolean = true> {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  id?: T;
+  name?: T;
+  picture?: T;
   updatedAt?: T;
   createdAt?: T;
 }

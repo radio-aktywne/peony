@@ -4,6 +4,12 @@ import { publishedAtField } from "../../../../fields/published-at";
 import { slugFields } from "../../../../fields/slug";
 
 export const articles = {
+  access: {
+    // Allow reading only published articles without authentication
+    read: ({ req }) =>
+      Boolean(req.user) || { _status: { equals: "published" } },
+  },
+
   admin: {
     // Show only selected columns in list view by default
     defaultColumns: ["title", "slug", "_status", "updatedAt"],

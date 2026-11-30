@@ -1,6 +1,11 @@
 import type { CollectionConfig } from "payload";
 
 export const images = {
+  access: {
+    // Allow reading without authentication
+    read: () => true,
+  },
+
   fields: [
     {
       label: {
