@@ -8,6 +8,8 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE TYPE "public"."enum__articles_v_version_status" AS ENUM('draft', 'published');
   CREATE TYPE "public"."enum_members_status" AS ENUM('draft', 'published');
   CREATE TYPE "public"."enum__members_v_version_status" AS ENUM('draft', 'published');
+  CREATE TYPE "public"."enum_recordings_status" AS ENUM('draft', 'published');
+  CREATE TYPE "public"."enum__recordings_v_version_status" AS ENUM('draft', 'published');
   CREATE TYPE "public"."enum_shows_status" AS ENUM('draft', 'published');
   CREATE TYPE "public"."enum__shows_v_version_status" AS ENUM('draft', 'published');
   CREATE TYPE "public"."enum_about_status" AS ENUM('draft', 'published');
@@ -136,6 +138,23 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"members_id" uuid
   );
   
+  CREATE TABLE "audio" (
+  	"id" uuid PRIMARY KEY NOT NULL,
+  	"prefix" varchar DEFAULT 'audio',
+  	"_objectkey" varchar,
+  	"updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
+  	"created_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
+  	"url" varchar,
+  	"thumbnail_u_r_l" varchar,
+  	"filename" varchar,
+  	"mime_type" varchar,
+  	"filesize" numeric,
+  	"width" numeric,
+  	"height" numeric,
+  	"focal_x" numeric,
+  	"focal_y" numeric
+  );
+  
   CREATE TABLE "images" (
   	"id" uuid PRIMARY KEY NOT NULL,
   	"alt" varchar NOT NULL,
@@ -202,6 +221,55 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   );
   
   CREATE TABLE "_members_v_texts" (
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"order" integer NOT NULL,
+  	"parent_id" uuid NOT NULL,
+  	"path" varchar NOT NULL,
+  	"text" varchar
+  );
+  
+  CREATE TABLE "recordings" (
+  	"id" uuid PRIMARY KEY NOT NULL,
+  	"title" varchar,
+  	"slug" varchar,
+  	"published_at" timestamp(3) with time zone,
+  	"audio_id" uuid,
+  	"show_id" uuid,
+  	"cover_id" uuid,
+  	"description" jsonb,
+  	"updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
+  	"created_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
+  	"_status" "enum_recordings_status" DEFAULT 'draft'
+  );
+  
+  CREATE TABLE "recordings_texts" (
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"order" integer NOT NULL,
+  	"parent_id" uuid NOT NULL,
+  	"path" varchar NOT NULL,
+  	"text" varchar
+  );
+  
+  CREATE TABLE "_recordings_v" (
+  	"id" uuid PRIMARY KEY NOT NULL,
+  	"parent_id" uuid,
+  	"version_title" varchar,
+  	"version_slug" varchar,
+  	"version_published_at" timestamp(3) with time zone,
+  	"version_audio_id" uuid,
+  	"version_show_id" uuid,
+  	"version_cover_id" uuid,
+  	"version_description" jsonb,
+  	"version_updated_at" timestamp(3) with time zone,
+  	"version_created_at" timestamp(3) with time zone,
+  	"version__status" "enum__recordings_v_version_status" DEFAULT 'draft',
+  	"created_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
+  	"updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
+  	"latest" boolean,
+  	"autosave" boolean
+  );
+  
+  CREATE TABLE "_recordings_v_texts" (
   	"id" serial PRIMARY KEY NOT NULL,
   	"order" integer NOT NULL,
   	"parent_id" uuid NOT NULL,
@@ -298,8 +366,10 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"path" varchar NOT NULL,
   	"albums_id" uuid,
   	"articles_id" uuid,
+  	"audio_id" uuid,
   	"images_id" uuid,
   	"members_id" uuid,
+  	"recordings_id" uuid,
   	"shows_id" uuid,
   	"users_id" varchar
   );
@@ -415,6 +485,15 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   ALTER TABLE "_members_v" ADD CONSTRAINT "_members_v_parent_id_members_id_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."members"("id") ON DELETE set null ON UPDATE no action;
   ALTER TABLE "_members_v" ADD CONSTRAINT "_members_v_version_photo_id_images_id_fk" FOREIGN KEY ("version_photo_id") REFERENCES "public"."images"("id") ON DELETE set null ON UPDATE no action;
   ALTER TABLE "_members_v_texts" ADD CONSTRAINT "_members_v_texts_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."_members_v"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "recordings" ADD CONSTRAINT "recordings_audio_id_audio_id_fk" FOREIGN KEY ("audio_id") REFERENCES "public"."audio"("id") ON DELETE set null ON UPDATE no action;
+  ALTER TABLE "recordings" ADD CONSTRAINT "recordings_show_id_shows_id_fk" FOREIGN KEY ("show_id") REFERENCES "public"."shows"("id") ON DELETE set null ON UPDATE no action;
+  ALTER TABLE "recordings" ADD CONSTRAINT "recordings_cover_id_images_id_fk" FOREIGN KEY ("cover_id") REFERENCES "public"."images"("id") ON DELETE set null ON UPDATE no action;
+  ALTER TABLE "recordings_texts" ADD CONSTRAINT "recordings_texts_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."recordings"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "_recordings_v" ADD CONSTRAINT "_recordings_v_parent_id_recordings_id_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."recordings"("id") ON DELETE set null ON UPDATE no action;
+  ALTER TABLE "_recordings_v" ADD CONSTRAINT "_recordings_v_version_audio_id_audio_id_fk" FOREIGN KEY ("version_audio_id") REFERENCES "public"."audio"("id") ON DELETE set null ON UPDATE no action;
+  ALTER TABLE "_recordings_v" ADD CONSTRAINT "_recordings_v_version_show_id_shows_id_fk" FOREIGN KEY ("version_show_id") REFERENCES "public"."shows"("id") ON DELETE set null ON UPDATE no action;
+  ALTER TABLE "_recordings_v" ADD CONSTRAINT "_recordings_v_version_cover_id_images_id_fk" FOREIGN KEY ("version_cover_id") REFERENCES "public"."images"("id") ON DELETE set null ON UPDATE no action;
+  ALTER TABLE "_recordings_v_texts" ADD CONSTRAINT "_recordings_v_texts_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."_recordings_v"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "shows" ADD CONSTRAINT "shows_cover_id_images_id_fk" FOREIGN KEY ("cover_id") REFERENCES "public"."images"("id") ON DELETE set null ON UPDATE no action;
   ALTER TABLE "shows_texts" ADD CONSTRAINT "shows_texts_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."shows"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "shows_rels" ADD CONSTRAINT "shows_rels_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."shows"("id") ON DELETE cascade ON UPDATE no action;
@@ -427,8 +506,10 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."payload_locked_documents"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_albums_fk" FOREIGN KEY ("albums_id") REFERENCES "public"."albums"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_articles_fk" FOREIGN KEY ("articles_id") REFERENCES "public"."articles"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_audio_fk" FOREIGN KEY ("audio_id") REFERENCES "public"."audio"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_images_fk" FOREIGN KEY ("images_id") REFERENCES "public"."images"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_members_fk" FOREIGN KEY ("members_id") REFERENCES "public"."members"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_recordings_fk" FOREIGN KEY ("recordings_id") REFERENCES "public"."recordings"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_shows_fk" FOREIGN KEY ("shows_id") REFERENCES "public"."shows"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_users_fk" FOREIGN KEY ("users_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "payload_preferences_rels" ADD CONSTRAINT "payload_preferences_rels_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."payload_preferences"("id") ON DELETE cascade ON UPDATE no action;
@@ -493,6 +574,9 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "_articles_v_rels_parent_idx" ON "_articles_v_rels" USING btree ("parent_id");
   CREATE INDEX "_articles_v_rels_path_idx" ON "_articles_v_rels" USING btree ("path");
   CREATE INDEX "_articles_v_rels_members_id_idx" ON "_articles_v_rels" USING btree ("members_id");
+  CREATE INDEX "audio_updated_at_idx" ON "audio" USING btree ("updated_at");
+  CREATE INDEX "audio_created_at_idx" ON "audio" USING btree ("created_at");
+  CREATE UNIQUE INDEX "audio_filename_idx" ON "audio" USING btree ("filename");
   CREATE INDEX "images_updated_at_idx" ON "images" USING btree ("updated_at");
   CREATE INDEX "images_created_at_idx" ON "images" USING btree ("created_at");
   CREATE UNIQUE INDEX "images_filename_idx" ON "images" USING btree ("filename");
@@ -516,6 +600,29 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "_members_v_latest_idx" ON "_members_v" USING btree ("latest");
   CREATE INDEX "_members_v_autosave_idx" ON "_members_v" USING btree ("autosave");
   CREATE INDEX "_members_v_texts_order_parent" ON "_members_v_texts" USING btree ("order","parent_id");
+  CREATE UNIQUE INDEX "recordings_slug_idx" ON "recordings" USING btree ("slug");
+  CREATE INDEX "recordings_published_at_idx" ON "recordings" USING btree ("published_at");
+  CREATE INDEX "recordings_audio_idx" ON "recordings" USING btree ("audio_id");
+  CREATE INDEX "recordings_show_idx" ON "recordings" USING btree ("show_id");
+  CREATE INDEX "recordings_cover_idx" ON "recordings" USING btree ("cover_id");
+  CREATE INDEX "recordings_updated_at_idx" ON "recordings" USING btree ("updated_at");
+  CREATE INDEX "recordings_created_at_idx" ON "recordings" USING btree ("created_at");
+  CREATE INDEX "recordings__status_idx" ON "recordings" USING btree ("_status");
+  CREATE INDEX "recordings_texts_order_parent" ON "recordings_texts" USING btree ("order","parent_id");
+  CREATE INDEX "_recordings_v_parent_idx" ON "_recordings_v" USING btree ("parent_id");
+  CREATE INDEX "_recordings_v_version_version_slug_idx" ON "_recordings_v" USING btree ("version_slug");
+  CREATE INDEX "_recordings_v_version_version_published_at_idx" ON "_recordings_v" USING btree ("version_published_at");
+  CREATE INDEX "_recordings_v_version_version_audio_idx" ON "_recordings_v" USING btree ("version_audio_id");
+  CREATE INDEX "_recordings_v_version_version_show_idx" ON "_recordings_v" USING btree ("version_show_id");
+  CREATE INDEX "_recordings_v_version_version_cover_idx" ON "_recordings_v" USING btree ("version_cover_id");
+  CREATE INDEX "_recordings_v_version_version_updated_at_idx" ON "_recordings_v" USING btree ("version_updated_at");
+  CREATE INDEX "_recordings_v_version_version_created_at_idx" ON "_recordings_v" USING btree ("version_created_at");
+  CREATE INDEX "_recordings_v_version_version__status_idx" ON "_recordings_v" USING btree ("version__status");
+  CREATE INDEX "_recordings_v_created_at_idx" ON "_recordings_v" USING btree ("created_at");
+  CREATE INDEX "_recordings_v_updated_at_idx" ON "_recordings_v" USING btree ("updated_at");
+  CREATE INDEX "_recordings_v_latest_idx" ON "_recordings_v" USING btree ("latest");
+  CREATE INDEX "_recordings_v_autosave_idx" ON "_recordings_v" USING btree ("autosave");
+  CREATE INDEX "_recordings_v_texts_order_parent" ON "_recordings_v_texts" USING btree ("order","parent_id");
   CREATE UNIQUE INDEX "shows_slug_idx" ON "shows" USING btree ("slug");
   CREATE INDEX "shows_cover_idx" ON "shows" USING btree ("cover_id");
   CREATE INDEX "shows_updated_at_idx" ON "shows" USING btree ("updated_at");
@@ -552,8 +659,10 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "payload_locked_documents_rels_path_idx" ON "payload_locked_documents_rels" USING btree ("path");
   CREATE INDEX "payload_locked_documents_rels_albums_id_idx" ON "payload_locked_documents_rels" USING btree ("albums_id");
   CREATE INDEX "payload_locked_documents_rels_articles_id_idx" ON "payload_locked_documents_rels" USING btree ("articles_id");
+  CREATE INDEX "payload_locked_documents_rels_audio_id_idx" ON "payload_locked_documents_rels" USING btree ("audio_id");
   CREATE INDEX "payload_locked_documents_rels_images_id_idx" ON "payload_locked_documents_rels" USING btree ("images_id");
   CREATE INDEX "payload_locked_documents_rels_members_id_idx" ON "payload_locked_documents_rels" USING btree ("members_id");
+  CREATE INDEX "payload_locked_documents_rels_recordings_id_idx" ON "payload_locked_documents_rels" USING btree ("recordings_id");
   CREATE INDEX "payload_locked_documents_rels_shows_id_idx" ON "payload_locked_documents_rels" USING btree ("shows_id");
   CREATE INDEX "payload_locked_documents_rels_users_id_idx" ON "payload_locked_documents_rels" USING btree ("users_id");
   CREATE INDEX "payload_preferences_key_idx" ON "payload_preferences" USING btree ("key");
@@ -601,11 +710,16 @@ export async function down({
   DROP TABLE "_articles_v" CASCADE;
   DROP TABLE "_articles_v_texts" CASCADE;
   DROP TABLE "_articles_v_rels" CASCADE;
+  DROP TABLE "audio" CASCADE;
   DROP TABLE "images" CASCADE;
   DROP TABLE "members" CASCADE;
   DROP TABLE "members_texts" CASCADE;
   DROP TABLE "_members_v" CASCADE;
   DROP TABLE "_members_v_texts" CASCADE;
+  DROP TABLE "recordings" CASCADE;
+  DROP TABLE "recordings_texts" CASCADE;
+  DROP TABLE "_recordings_v" CASCADE;
+  DROP TABLE "_recordings_v_texts" CASCADE;
   DROP TABLE "shows" CASCADE;
   DROP TABLE "shows_texts" CASCADE;
   DROP TABLE "shows_rels" CASCADE;
@@ -632,6 +746,8 @@ export async function down({
   DROP TYPE "public"."enum__articles_v_version_status";
   DROP TYPE "public"."enum_members_status";
   DROP TYPE "public"."enum__members_v_version_status";
+  DROP TYPE "public"."enum_recordings_status";
+  DROP TYPE "public"."enum__recordings_v_version_status";
   DROP TYPE "public"."enum_shows_status";
   DROP TYPE "public"."enum__shows_v_version_status";
   DROP TYPE "public"."enum_about_status";

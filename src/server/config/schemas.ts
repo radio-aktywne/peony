@@ -72,6 +72,15 @@ export const ConfigSchemas = {
           port: z.coerce.number().min(0).max(65535).default(40000),
         })
         .prefault({}),
+      uploads: z
+        .object({
+          limit: z.coerce
+            .number()
+            .int()
+            .min(0)
+            .default(1024 ** 3),
+        })
+        .prefault({}),
       urls: z
         .object({
           public: z
