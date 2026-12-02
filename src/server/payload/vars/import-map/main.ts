@@ -19,7 +19,6 @@ import { InlineToolbarFeatureClient as InlineToolbarFeatureClient_e70f5e05f09f93
 import { FixedToolbarFeatureClient as FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from "@payloadcms/richtext-lexical/client";
 import { BadgeCell as BadgeCell_ea5e04b249b8a9734f6b81a8428eccab } from "../../../../../src/client/payload/components/badge-cell";
 import { TitleRowLabel as TitleRowLabel_f93f180b7429b6dce6c480de797a269b } from "../../../../../src/client/payload/components/title-row-label";
-import { RequiredWithSiblingsLabel as RequiredWithSiblingsLabel_e61496687cba490733dcbf937eea593d } from "../../../../../src/client/payload/components/required-with-siblings-label";
 import { Avatar as Avatar_a23a6383b9fc81e91f202f346623bd05 } from "../../../../../src/client/payload/components/avatar";
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from "@payloadcms/next/rsc";
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from "@payloadcms/storage-s3/client";
@@ -68,8 +67,6 @@ export const importMap = {
     BadgeCell_ea5e04b249b8a9734f6b81a8428eccab,
   "/src/client/payload/components/title-row-label#TitleRowLabel":
     TitleRowLabel_f93f180b7429b6dce6c480de797a269b,
-  "/src/client/payload/components/required-with-siblings-label#RequiredWithSiblingsLabel":
-    RequiredWithSiblingsLabel_e61496687cba490733dcbf937eea593d,
   "/src/client/payload/components/avatar#Avatar":
     Avatar_a23a6383b9fc81e91f202f346623bd05,
   "@payloadcms/next/rsc#CollectionCards":

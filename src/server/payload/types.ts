@@ -623,13 +623,17 @@ export interface Setting {
           id?: string | null;
         }[]
       | null;
-    address?: {
-      street?: string | null;
-      details?: string | null;
-      postalCode?: string | null;
-      city?: string | null;
-      country?: string | null;
-    };
+    addresses?:
+      | {
+          label: string;
+          street: string;
+          details?: string | null;
+          postalCode: string;
+          city: string;
+          country: string;
+          id?: string | null;
+        }[]
+      | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -676,14 +680,16 @@ export interface SettingsSelect<T extends boolean = true> {
               email?: T;
               id?: T;
             };
-        address?:
+        addresses?:
           | T
           | {
+              label?: T;
               street?: T;
               details?: T;
               postalCode?: T;
               city?: T;
               country?: T;
+              id?: T;
             };
       };
   updatedAt?: T;
