@@ -1,8 +1,6 @@
-import type { Plugin } from "payload";
+import type { SelfFetchInput, SelfFetchOutput } from "./types";
 
-import type { SelfFetchInput } from "./types";
-
-export function selfFetch({ urls }: SelfFetchInput): Plugin {
+export function selfFetch({ urls }: SelfFetchInput): SelfFetchOutput {
   const hostnames = urls.map((url) => new URL(url).hostname);
 
   return (config) => ({

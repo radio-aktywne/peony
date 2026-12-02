@@ -1,13 +1,13 @@
 import type { CollectionConfig } from "payload";
 
+import { publishedAccess } from "../../../../access/published";
 import { publishedAtField } from "../../../../fields/published-at";
 import { slugFields } from "../../../../fields/slug";
 
 export const articles = {
   access: {
     // Allow reading only published articles without authentication
-    read: ({ req }) =>
-      Boolean(req.user) || { _status: { equals: "published" } },
+    read: publishedAccess(),
   },
 
   admin: {

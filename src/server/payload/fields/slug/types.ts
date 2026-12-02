@@ -1,4 +1,4 @@
-import type { CollectionSlug } from "payload";
+import type { CollectionSlug, Field } from "payload";
 
 export type SluggedDocument = {
   [key: string]: unknown;
@@ -11,3 +11,5 @@ export type SlugFieldsInput = {
   collection: CollectionSlug;
   source: string;
 };
+
+export type SlugFieldsOutput = Field[];

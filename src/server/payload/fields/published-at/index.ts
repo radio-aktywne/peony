@@ -1,4 +1,4 @@
 import "server-only";
 
 export { publishedAtField } from "./main";
-export type { PublishedAtFieldInput } from "./types";
+export type { PublishedAtFieldInput, PublishedAtFieldOutput } from "./types";

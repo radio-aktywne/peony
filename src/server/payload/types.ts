@@ -70,6 +70,7 @@ export interface Config {
     articles: Article;
     images: Image;
     members: Member;
+    shows: Show;
     users: User;
     "payload-kv": PayloadKv;
     "payload-locked-documents": PayloadLockedDocument;
@@ -81,6 +82,7 @@ export interface Config {
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     images: ImagesSelect<false> | ImagesSelect<true>;
     members: MembersSelect<false> | MembersSelect<true>;
+    shows: ShowsSelect<false> | ShowsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     "payload-kv": PayloadKvSelect<false> | PayloadKvSelect<true>;
     "payload-locked-documents":
@@ -231,6 +233,43 @@ export interface Member {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shows".
+ */
+export interface Show {
+  id: string;
+  title: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+  previousSlugs?: string[] | null;
+  /**
+   * No longer on air
+   */
+  ended?: boolean | null;
+  hosts?: (string | Member)[] | null;
+  cover?: (string | null) | Image;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ("ltr" | "rtl") | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ("draft" | "published") | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -276,6 +315,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: "members";
         value: string | Member;
+      } | null)
+    | ({
+        relationTo: "shows";
+        value: string | Show;
       } | null)
     | ({
         relationTo: "users";
@@ -385,6 +428,22 @@ export interface MembersSelect<T extends boolean = true> {
   role?: T;
   photo?: T;
   bio?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shows_select".
+ */
+export interface ShowsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  previousSlugs?: T;
+  ended?: T;
+  hosts?: T;
+  cover?: T;
+  description?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

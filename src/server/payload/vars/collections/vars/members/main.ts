@@ -1,12 +1,12 @@
 import type { CollectionConfig } from "payload";
 
+import { publishedAccess } from "../../../../access/published";
 import { slugFields } from "../../../../fields/slug";
 
 export const members = {
   access: {
     // Allow reading only published members without authentication
-    read: ({ req }) =>
-      Boolean(req.user) || { _status: { equals: "published" } },
+    read: publishedAccess(),
   },
 
   admin: {
@@ -15,6 +15,12 @@ export const members = {
 
     // Use name as document name in admin
     useAsTitle: "name",
+  },
+
+  // Return only selected fields when populated in other documents
+  defaultPopulate: {
+    name: true,
+    slug: true,
   },
 
   // Show members in manual order by default
