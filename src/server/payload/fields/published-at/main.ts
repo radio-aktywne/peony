@@ -1,10 +1,8 @@
-import type { Field } from "payload";
-
-import type { PublishedAtFieldInput } from "./types";
+import type { PublishedAtFieldInput, PublishedAtFieldOutput } from "./types";
 
 import { clearPublishedAt, fillPublishedAt } from "./utils";
 
-export function publishedAtField({}: PublishedAtFieldInput = {}): Field {
+export function publishedAtField({}: PublishedAtFieldInput = {}): PublishedAtFieldOutput {
   return {
     admin: {
       date: {

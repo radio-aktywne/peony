@@ -1,6 +1,4 @@
-import type { Field } from "payload";
-
-import type { SlugFieldsInput } from "./types";
+import type { SlugFieldsInput, SlugFieldsOutput } from "./types";
 
 import {
   duplicateSlug,
@@ -9,7 +7,10 @@ import {
   validateSlug,
 } from "./utils";
 
-export function slugFields({ collection, source }: SlugFieldsInput): Field[] {
+export function slugFields({
+  collection,
+  source,
+}: SlugFieldsInput): SlugFieldsOutput {
   return [
     {
       admin: {

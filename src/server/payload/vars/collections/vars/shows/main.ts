@@ -1,0 +1,131 @@
+import type { CollectionConfig } from "payload";
+
+import { publishedAccess } from "../../../../access/published";
+import { slugFields } from "../../../../fields/slug";
+
+export const shows = {
+  access: {
+    // Allow reading only published shows without authentication
+    read: publishedAccess(),
+  },
+
+  admin: {
+    // Show only selected columns in list view by default
+    defaultColumns: ["title", "slug", "_status", "updatedAt"],
+
+    // Use title as document name in admin
+    useAsTitle: "title",
+  },
+
+  // Show shows in alphabetical order by default
+  defaultSort: "title",
+
+  fields: [
+    {
+      admin: {
+        components: {
+          // Mark ended shows next to their titles in list view
+          Cell: {
+            clientProps: { badge: "ended" },
+            path: "/src/client/payload/components/badge-cell#BadgeCell",
+          },
+        },
+      },
+
+      label: {
+        en: "Title",
+        pl: "Tytuł",
+      },
+
+      name: "title",
+      required: true,
+      type: "text",
+    },
+
+    ...slugFields({ collection: "shows", source: "title" }),
+
+    {
+      admin: {
+        description: {
+          en: "No longer on air",
+          pl: "Nie jest już nadawana",
+        },
+
+        position: "sidebar",
+      },
+
+      defaultValue: false,
+
+      label: {
+        en: "Ended",
+        pl: "Zakończona",
+      },
+
+      name: "ended",
+      type: "checkbox",
+    },
+
+    {
+      hasMany: true,
+
+      label: {
+        en: "Hosts",
+        pl: "Prowadzący",
+      },
+
+      name: "hosts",
+      relationTo: "members",
+      type: "relationship",
+    },
+
+    {
+      // Exclude image types that can't be used in link previews
+      filterOptions: {
+        mimeType: {
+          not_equals: "image/svg+xml",
+        },
+      },
+
+      label: {
+        en: "Cover",
+        pl: "Okładka",
+      },
+
+      name: "cover",
+      relationTo: "images",
+      type: "upload",
+    },
+
+    {
+      label: {
+        en: "Description",
+        pl: "Opis",
+      },
+
+      name: "description",
+      type: "richText",
+    },
+  ],
+
+  labels: {
+    plural: {
+      en: "Shows",
+      pl: "Audycje",
+    },
+
+    singular: {
+      en: "Show",
+      pl: "Audycja",
+    },
+  },
+
+  slug: "shows",
+
+  versions: {
+    // Allow saving changes as drafts before publishing
+    drafts: {
+      // Save drafts automatically while editing
+      autosave: true,
+    },
+  },
+} satisfies CollectionConfig;
