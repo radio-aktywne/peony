@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     articles: Article;
     images: Image;
+    members: Member;
     users: User;
     "payload-kv": PayloadKv;
     "payload-locked-documents": PayloadLockedDocument;
@@ -79,6 +80,7 @@ export interface Config {
   collectionsSelect: {
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     images: ImagesSelect<false> | ImagesSelect<true>;
+    members: MembersSelect<false> | MembersSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     "payload-kv": PayloadKvSelect<false> | PayloadKvSelect<true>;
     "payload-locked-documents":
@@ -191,6 +193,44 @@ export interface Image {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "members".
+ */
+export interface Member {
+  id: string;
+  _order?: string | null;
+  name: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+  previousSlugs?: string[] | null;
+  /**
+   * Not shown among current members, but links elsewhere still work
+   */
+  former?: boolean | null;
+  role?: string | null;
+  photo?: (string | null) | Image;
+  bio?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ("ltr" | "rtl") | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ("draft" | "published") | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -232,6 +272,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: "images";
         value: string | Image;
+      } | null)
+    | ({
+        relationTo: "members";
+        value: string | Member;
       } | null)
     | ({
         relationTo: "users";
@@ -327,6 +371,23 @@ export interface ImagesSelect<T extends boolean = true> {
               filename?: T;
             };
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "members_select".
+ */
+export interface MembersSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  slug?: T;
+  previousSlugs?: T;
+  former?: T;
+  role?: T;
+  photo?: T;
+  bio?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
