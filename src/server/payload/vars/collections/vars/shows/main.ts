@@ -17,6 +17,12 @@ export const shows = {
     useAsTitle: "title",
   },
 
+  // Return only selected fields when populated in other documents
+  defaultPopulate: {
+    slug: true,
+    title: true,
+  },
+
   // Show shows in alphabetical order by default
   defaultSort: "title",
 
