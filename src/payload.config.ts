@@ -29,6 +29,7 @@ import { createUrl } from "./common/generic/lib/create-url";
 import { loadConfig } from "./server/config/lib/load-config";
 import { selfFetch } from "./server/payload/plugins/self-fetch";
 import { payloadCollections } from "./server/payload/vars/collections";
+import { payloadGlobals } from "./server/payload/vars/globals";
 
 const { config } = await loadConfig();
 
@@ -115,6 +116,8 @@ export default buildConfig({
       }),
     ],
   }),
+
+  globals: payloadGlobals,
 
   graphQL: {
     // Disable GraphQL API
