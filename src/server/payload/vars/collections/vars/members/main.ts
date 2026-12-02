@@ -1,0 +1,131 @@
+import type { CollectionConfig } from "payload";
+
+import { slugFields } from "../../../../fields/slug";
+
+export const members = {
+  access: {
+    // Allow reading only published members without authentication
+    read: ({ req }) =>
+      Boolean(req.user) || { _status: { equals: "published" } },
+  },
+
+  admin: {
+    // Show only selected columns in list view by default
+    defaultColumns: ["name", "slug", "_status", "updatedAt"],
+
+    // Use name as document name in admin
+    useAsTitle: "name",
+  },
+
+  // Show members in manual order by default
+  defaultSort: "_order",
+
+  fields: [
+    {
+      admin: {
+        components: {
+          // Mark former members next to their names in list view
+          Cell: {
+            clientProps: { badge: "former" },
+            path: "/src/client/payload/components/badge-cell#BadgeCell",
+          },
+        },
+      },
+
+      label: {
+        en: "Name",
+        pl: "Imię i nazwisko",
+      },
+
+      name: "name",
+      required: true,
+      type: "text",
+    },
+
+    ...slugFields({ collection: "members", source: "name" }),
+
+    {
+      admin: {
+        description: {
+          en: "Not shown among current members, but links elsewhere still work",
+          pl: "Nie pojawia się wśród obecnych członków, ale linki w innych miejscach nadal działają",
+        },
+
+        position: "sidebar",
+      },
+
+      defaultValue: false,
+
+      label: {
+        en: "Former member",
+        pl: "Były członek",
+      },
+
+      name: "former",
+      type: "checkbox",
+    },
+
+    {
+      label: {
+        en: "Role",
+        pl: "Rola",
+      },
+
+      name: "role",
+      type: "text",
+    },
+
+    {
+      // Exclude image types that can't be used in link previews
+      filterOptions: {
+        mimeType: {
+          not_equals: "image/svg+xml",
+        },
+      },
+
+      label: {
+        en: "Photo",
+        pl: "Zdjęcie",
+      },
+
+      name: "photo",
+      relationTo: "images",
+      type: "upload",
+    },
+
+    {
+      label: {
+        en: "Bio",
+        pl: "Opis",
+      },
+
+      name: "bio",
+      type: "richText",
+    },
+  ],
+
+  labels: {
+    plural: {
+      en: "Members",
+      pl: "Członkowie",
+    },
+
+    singular: {
+      en: "Member",
+      pl: "Członek",
+    },
+  },
+
+  // Allow ordering members manually
+  orderable: true,
+
+  slug: "members",
+
+  versions: {
+    // Allow saving changes as drafts before publishing
+    drafts: {
+      // Save drafts automatically while editing
+      autosave: true,
+    },
+  },
+} satisfies CollectionConfig;
