@@ -48,7 +48,7 @@ export const shows = {
       type: "text",
     },
 
-    ...slugFields({ collection: "shows", source: "title" }),
+    ...slugFields({ collection: "shows", sources: ["title"] }),
 
     {
       admin: {

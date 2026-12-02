@@ -9,7 +9,7 @@ export type SluggedDocument = {
 
 export type SlugFieldsInput = {
   collection: CollectionSlug;
-  source: string;
+  sources: string[];
 };
 
 export type SlugFieldsOutput = Field[];

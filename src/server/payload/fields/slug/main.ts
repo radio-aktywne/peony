@@ -9,15 +9,15 @@ import {
 
 export function slugFields({
   collection,
-  source,
+  sources,
 }: SlugFieldsInput): SlugFieldsOutput {
   return [
     {
       admin: {
         components: {
-          // Fill in the slug from the source field while editing
+          // Fill in the slug from the source fields while editing
           Field: {
-            clientProps: { source: source },
+            clientProps: { sources: sources },
             path: "/src/client/payload/components/slug-field#SlugField",
           },
         },
@@ -32,7 +32,7 @@ export function slugFields({
 
       hooks: {
         beforeDuplicate: [duplicateSlug(collection)],
-        beforeValidate: [generateSlug(source)],
+        beforeValidate: [generateSlug(sources)],
       },
 
       label: {
