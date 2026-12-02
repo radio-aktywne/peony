@@ -63,14 +63,15 @@ export function duplicateSlug(collection: CollectionSlug) {
   >;
 }
 
-export function generateSlug(source: string) {
+export function generateSlug(sources: string[]) {
   return (({ operation, originalDoc, siblingData, value }) => {
     if (operation === "update" && value === undefined) return value;
 
-    const input = value || siblingData[source] || originalDoc?.[source];
-    const { slug } = createSlug({
-      text: typeof input === "string" ? input : "",
-    });
+    const sourceText = sources
+      .map((source) => siblingData[source] ?? originalDoc?.[source])
+      .filter((part) => typeof part === "string")
+      .join(" ");
+    const { slug } = createSlug({ text: value || sourceText });
 
     return slug || null;
   }) satisfies FieldHook<

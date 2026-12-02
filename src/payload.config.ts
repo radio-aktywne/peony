@@ -109,7 +109,7 @@ export default buildConfig({
 
       LinkFeature({
         // Allow internal links only to selected collections
-        enabledCollections: ["articles", "members", "shows"],
+        enabledCollections: ["albums", "articles", "members", "shows"],
       }),
 
       UploadFeature({

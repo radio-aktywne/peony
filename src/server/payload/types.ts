@@ -67,6 +67,7 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    albums: Album;
     articles: Article;
     images: Image;
     members: Member;
@@ -79,6 +80,7 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    albums: AlbumsSelect<false> | AlbumsSelect<true>;
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     images: ImagesSelect<false> | ImagesSelect<true>;
     members: MembersSelect<false> | MembersSelect<true>;
@@ -134,11 +136,12 @@ export interface UserAuthOperations {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "articles".
+ * via the `definition` "albums".
  */
-export interface Article {
+export interface Album {
   id: string;
   title: string;
+  artist: string;
   /**
    * Created automatically, but can be changed
    */
@@ -148,9 +151,9 @@ export interface Article {
    * Set automatically when first published, but can be changed
    */
   publishedAt?: string | null;
-  authors?: (string | Member)[] | null;
+  reviewers?: (string | Member)[] | null;
   cover?: (string | null) | Image;
-  content: {
+  description?: {
     root: {
       type: string;
       children: {
@@ -164,7 +167,7 @@ export interface Article {
       version: number;
     };
     [k: string]: unknown;
-  };
+  } | null;
   updatedAt: string;
   createdAt: string;
   _status?: ("draft" | "published") | null;
@@ -240,6 +243,43 @@ export interface Image {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "articles".
+ */
+export interface Article {
+  id: string;
+  title: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+  previousSlugs?: string[] | null;
+  /**
+   * Set automatically when first published, but can be changed
+   */
+  publishedAt?: string | null;
+  authors?: (string | Member)[] | null;
+  cover?: (string | null) | Image;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ("ltr" | "rtl") | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ("draft" | "published") | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "shows".
  */
 export interface Show {
@@ -312,6 +352,10 @@ export interface PayloadLockedDocument {
   id: string;
   document?:
     | ({
+        relationTo: "albums";
+        value: string | Album;
+      } | null)
+    | ({
         relationTo: "articles";
         value: string | Article;
       } | null)
@@ -372,6 +416,23 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "albums_select".
+ */
+export interface AlbumsSelect<T extends boolean = true> {
+  title?: T;
+  artist?: T;
+  slug?: T;
+  previousSlugs?: T;
+  publishedAt?: T;
+  reviewers?: T;
+  cover?: T;
+  description?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

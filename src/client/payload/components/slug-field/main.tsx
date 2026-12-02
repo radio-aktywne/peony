@@ -7,25 +7,28 @@ import type { SlugFieldInput } from "./types";
 
 import { createSlug } from "../../../../common/generic/lib/create-slug";
 
-export function SlugField({ source, ...input }: SlugFieldInput) {
+export function SlugField({ sources, ...input }: SlugFieldInput) {
   const { setValue, value } = useField<string>({ path: input.path });
-  const sourceValue = useFormFields(([fields]) => fields[source]?.value);
+  const sourceText = useFormFields(([fields]) =>
+    sources
+      .map((source) => fields[source]?.value)
+      .filter((part) => typeof part === "string")
+      .join(" "),
+  );
 
   const generatedSlug = useRef<string>(undefined);
-  const previousSourceValue = useRef(sourceValue);
+  const previousSourceText = useRef(sourceText);
 
   useEffect(() => {
-    if (sourceValue === previousSourceValue.current) return;
-    previousSourceValue.current = sourceValue;
+    if (sourceText === previousSourceText.current) return;
+    previousSourceText.current = sourceText;
 
     if (value && value !== generatedSlug.current) return;
 
-    const { slug } = createSlug({
-      text: typeof sourceValue === "string" ? sourceValue : "",
-    });
+    const { slug } = createSlug({ text: sourceText });
     generatedSlug.current = slug;
     setValue(slug);
-  }, [setValue, sourceValue, value]);
+  }, [setValue, sourceText, value]);
 
   return <TextField {...input} />;
 }

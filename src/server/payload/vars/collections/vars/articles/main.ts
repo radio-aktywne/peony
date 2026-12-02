@@ -35,7 +35,7 @@ export const articles = {
       type: "text",
     },
 
-    ...slugFields({ collection: "articles", source: "title" }),
+    ...slugFields({ collection: "articles", sources: ["title"] }),
 
     publishedAtField(),
 

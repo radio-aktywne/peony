@@ -48,7 +48,7 @@ export const members = {
       type: "text",
     },
 
-    ...slugFields({ collection: "members", source: "name" }),
+    ...slugFields({ collection: "members", sources: ["name"] }),
 
     {
       admin: {
