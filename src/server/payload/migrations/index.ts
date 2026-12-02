@@ -4,6 +4,7 @@ import * as migration_0002_shows from "./0002_shows";
 import * as migration_0003_globals from "./0003_globals";
 import * as migration_0004_authors from "./0004_authors";
 import * as migration_0005_albums from "./0005_albums";
+import * as migration_0006_addresses from "./0006_addresses";
 
 export const migrations = [
   {
@@ -35,5 +36,10 @@ export const migrations = [
     up: migration_0005_albums.up,
     down: migration_0005_albums.down,
     name: "0005_albums",
+  },
+  {
+    up: migration_0006_addresses.up,
+    down: migration_0006_addresses.down,
+    name: "0006_addresses",
   },
 ];

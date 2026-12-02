@@ -1,7 +1,6 @@
 import type { GlobalConfig } from "payload";
 
 import { urlField } from "../../../../fields/url";
-import { validateRequiredWithSiblings } from "./utils";
 
 export const settings = {
   access: {
@@ -207,26 +206,37 @@ export const settings = {
             },
 
             {
+              admin: {
+                components: {
+                  // Use address labels as row titles
+                  RowLabel: {
+                    clientProps: { title: "label" },
+                    path: "/src/client/payload/components/title-row-label#TitleRowLabel",
+                  },
+                },
+              },
+
               fields: [
                 {
-                  admin: {
-                    components: {
-                      // Mark as required once any part of the address is filled
-                      Label:
-                        "/src/client/payload/components/required-with-siblings-label#RequiredWithSiblingsLabel",
-                    },
+                  label: {
+                    en: "Label",
+                    pl: "Etykieta",
                   },
 
+                  name: "label",
+                  required: true,
+                  type: "text",
+                },
+
+                {
                   label: {
                     en: "Street and number",
                     pl: "Ulica i numer",
                   },
 
                   name: "street",
+                  required: true,
                   type: "text",
-
-                  // Require once any part of the address is filled
-                  validate: validateRequiredWithSiblings,
                 },
 
                 {
@@ -240,76 +250,58 @@ export const settings = {
                 },
 
                 {
-                  admin: {
-                    components: {
-                      // Mark as required once any part of the address is filled
-                      Label:
-                        "/src/client/payload/components/required-with-siblings-label#RequiredWithSiblingsLabel",
-                    },
-                  },
-
                   label: {
                     en: "Postal code",
                     pl: "Kod pocztowy",
                   },
 
                   name: "postalCode",
+                  required: true,
                   type: "text",
-
-                  // Require once any part of the address is filled
-                  validate: validateRequiredWithSiblings,
                 },
 
                 {
-                  admin: {
-                    components: {
-                      // Mark as required once any part of the address is filled
-                      Label:
-                        "/src/client/payload/components/required-with-siblings-label#RequiredWithSiblingsLabel",
-                    },
-                  },
-
                   label: {
                     en: "City",
                     pl: "Miasto",
                   },
 
                   name: "city",
+                  required: true,
                   type: "text",
-
-                  // Require once any part of the address is filled
-                  validate: validateRequiredWithSiblings,
                 },
 
                 {
-                  admin: {
-                    components: {
-                      // Mark as required once any part of the address is filled
-                      Label:
-                        "/src/client/payload/components/required-with-siblings-label#RequiredWithSiblingsLabel",
-                    },
-                  },
-
                   label: {
                     en: "Country",
                     pl: "Kraj",
                   },
 
                   name: "country",
+                  required: true,
                   type: "text",
-
-                  // Require once any part of the address is filled
-                  validate: validateRequiredWithSiblings,
                 },
               ],
 
               label: {
-                en: "Address",
-                pl: "Adres",
+                en: "Addresses",
+                pl: "Adresy",
               },
 
-              name: "address",
-              type: "group",
+              labels: {
+                plural: {
+                  en: "Addresses",
+                  pl: "Adresy",
+                },
+
+                singular: {
+                  en: "Address",
+                  pl: "Adres",
+                },
+              },
+
+              name: "addresses",
+              type: "array",
             },
           ],
 
