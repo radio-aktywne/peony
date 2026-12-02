@@ -40,6 +40,19 @@ export const articles = {
     publishedAtField(),
 
     {
+      hasMany: true,
+
+      label: {
+        en: "Authors",
+        pl: "Autorzy",
+      },
+
+      name: "authors",
+      relationTo: "members",
+      type: "relationship",
+    },
+
+    {
       // Exclude image types that can't be used in link previews
       filterOptions: {
         mimeType: {

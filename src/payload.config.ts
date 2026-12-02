@@ -1,6 +1,7 @@
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import {
   BlockquoteFeature,
+  BlocksFeature,
   BoldFeature,
   FixedToolbarFeature,
   HeadingFeature,
@@ -28,6 +29,7 @@ import packageJson from "../package.json";
 import { createUrl } from "./common/generic/lib/create-url";
 import { loadConfig } from "./server/config/lib/load-config";
 import { selfFetch } from "./server/payload/plugins/self-fetch";
+import { payloadBlocks } from "./server/payload/vars/blocks";
 import { payloadCollections } from "./server/payload/vars/collections";
 import { payloadGlobals } from "./server/payload/vars/globals";
 
@@ -107,12 +109,34 @@ export default buildConfig({
 
       LinkFeature({
         // Allow internal links only to selected collections
-        enabledCollections: ["articles"],
+        enabledCollections: ["articles", "members", "shows"],
       }),
 
       UploadFeature({
+        collections: {
+          images: {
+            // Allow adding captions to images
+            fields: [
+              {
+                label: {
+                  en: "Caption",
+                  pl: "Podpis",
+                },
+
+                name: "caption",
+                type: "text",
+              },
+            ],
+          },
+        },
+
         // Allow uploads only from selected collections
         enabledCollections: ["images"],
+      }),
+
+      BlocksFeature({
+        // Allow inserting selected blocks
+        blocks: payloadBlocks,
       }),
     ],
   }),

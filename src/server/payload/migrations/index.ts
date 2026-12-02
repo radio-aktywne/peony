@@ -2,6 +2,7 @@ import * as migration_0000_squashed from "./0000_squashed";
 import * as migration_0001_members from "./0001_members";
 import * as migration_0002_shows from "./0002_shows";
 import * as migration_0003_globals from "./0003_globals";
+import * as migration_0004_authors from "./0004_authors";
 
 export const migrations = [
   {
@@ -23,5 +24,10 @@ export const migrations = [
     up: migration_0003_globals.up,
     down: migration_0003_globals.down,
     name: "0003_globals",
+  },
+  {
+    up: migration_0004_authors.up,
+    down: migration_0004_authors.down,
+    name: "0004_authors",
   },
 ];
