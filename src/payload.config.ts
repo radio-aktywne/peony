@@ -28,7 +28,7 @@ import sharp from "sharp";
 import packageJson from "../package.json";
 import { createUrl } from "./common/generic/lib/create-url";
 import { loadConfig } from "./server/config/lib/load-config";
-import { selfFetch } from "./server/payload/plugins/self-fetch";
+import { selfFetch } from "./server/payload/lib/plugins/self-fetch";
 import { payloadBlocks } from "./server/payload/vars/blocks";
 import { payloadCollections } from "./server/payload/vars/collections";
 import { payloadGlobals } from "./server/payload/vars/globals";

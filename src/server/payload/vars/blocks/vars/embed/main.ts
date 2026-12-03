@@ -1,6 +1,6 @@
 import type { Block } from "payload";
 
-import { urlField } from "../../../../fields/url";
+import { urlField } from "../../../../lib/fields/url-field";
 
 export const embed = {
   admin: {

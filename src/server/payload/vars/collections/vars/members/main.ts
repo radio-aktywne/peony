@@ -1,7 +1,7 @@
 import type { CollectionConfig } from "payload";
 
-import { publishedAccess } from "../../../../access/published";
-import { slugFields } from "../../../../fields/slug";
+import { publishedAccess } from "../../../../lib/access/published-access";
+import { slugFields } from "../../../../lib/fields/slug-fields";
 
 export const members = {
   access: {

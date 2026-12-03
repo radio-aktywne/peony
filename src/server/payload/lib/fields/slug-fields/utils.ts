@@ -12,7 +12,7 @@ import { text } from "payload/shared";
 
 import type { SluggedDocument } from "./types";
 
-import { createSlug } from "../../../../common/generic/lib/create-slug";
+import { createSlug } from "../../../../../common/generic/lib/create-slug";
 
 async function getPublishedSlug(
   collection: CollectionSlug,

@@ -1,6 +1,6 @@
 import type { GlobalConfig } from "payload";
 
-import { publishedAccess } from "../../../../access/published";
+import { publishedAccess } from "../../../../lib/access/published-access";
 
 export const about = {
   access: {
