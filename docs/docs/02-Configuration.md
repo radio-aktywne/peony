@@ -46,6 +46,9 @@ You can configure the app at runtime using various environment variables:
 - `PEONY__SERVER__PORT` -
   port to run the server on
   (default: `40000`)
+- `PEONY__UPLOADS__LIMIT` -
+  maximum size of uploaded files in bytes
+  (default: `1073741824`)
 - `PEONY__URLS__PUBLIC` -
   public URLs as a comma-separated list
   (default: `http://localhost:40000,http://127.0.0.1:40000`)

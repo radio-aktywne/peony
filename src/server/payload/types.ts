@@ -69,8 +69,10 @@ export interface Config {
   collections: {
     albums: Album;
     articles: Article;
+    audio: Audio;
     images: Image;
     members: Member;
+    recordings: Recording;
     shows: Show;
     users: User;
     "payload-kv": PayloadKv;
@@ -82,8 +84,10 @@ export interface Config {
   collectionsSelect: {
     albums: AlbumsSelect<false> | AlbumsSelect<true>;
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
+    audio: AudioSelect<false> | AudioSelect<true>;
     images: ImagesSelect<false> | ImagesSelect<true>;
     members: MembersSelect<false> | MembersSelect<true>;
+    recordings: RecordingsSelect<false> | RecordingsSelect<true>;
     shows: ShowsSelect<false> | ShowsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     "payload-kv": PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -280,6 +284,64 @@ export interface Article {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audio".
+ */
+export interface Audio {
+  id: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "recordings".
+ */
+export interface Recording {
+  id: string;
+  title: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+  previousSlugs?: string[] | null;
+  /**
+   * Set automatically when first published, but can be changed
+   */
+  publishedAt?: string | null;
+  audio: string | Audio;
+  show?: (string | null) | Show;
+  cover?: (string | null) | Image;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ("ltr" | "rtl") | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ("draft" | "published") | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "shows".
  */
 export interface Show {
@@ -360,12 +422,20 @@ export interface PayloadLockedDocument {
         value: string | Article;
       } | null)
     | ({
+        relationTo: "audio";
+        value: string | Audio;
+      } | null)
+    | ({
         relationTo: "images";
         value: string | Image;
       } | null)
     | ({
         relationTo: "members";
         value: string | Member;
+      } | null)
+    | ({
+        relationTo: "recordings";
+        value: string | Recording;
       } | null)
     | ({
         relationTo: "shows";
@@ -452,6 +522,25 @@ export interface ArticlesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audio_select".
+ */
+export interface AudioSelect<T extends boolean = true> {
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "images_select".
  */
 export interface ImagesSelect<T extends boolean = true> {
@@ -497,6 +586,23 @@ export interface MembersSelect<T extends boolean = true> {
   role?: T;
   photo?: T;
   bio?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "recordings_select".
+ */
+export interface RecordingsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  previousSlugs?: T;
+  publishedAt?: T;
+  audio?: T;
+  show?: T;
+  cover?: T;
+  description?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

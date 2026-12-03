@@ -26,6 +26,11 @@
       "schema": "public",
       "values": ["draft", "published"]
     },
+    "public.enum__recordings_v_version_status": {
+      "name": "enum__recordings_v_version_status",
+      "schema": "public",
+      "values": ["draft", "published"]
+    },
     "public.enum__shows_v_version_status": {
       "name": "enum__shows_v_version_status",
       "schema": "public",
@@ -51,13 +56,18 @@
       "schema": "public",
       "values": ["draft", "published"]
     },
+    "public.enum_recordings_status": {
+      "name": "enum_recordings_status",
+      "schema": "public",
+      "values": ["draft", "published"]
+    },
     "public.enum_shows_status": {
       "name": "enum_shows_status",
       "schema": "public",
       "values": ["draft", "published"]
     }
   },
-  "id": "cad03cb0-a955-4be3-9839-202ed047de72",
+  "id": "40486a7f-06e0-46d0-9c5a-b5970367d8a2",
   "policies": {},
   "prevId": "00000000-0000-0000-0000-000000000000",
   "roles": {},
@@ -1559,6 +1569,427 @@
       "schema": "",
       "uniqueConstraints": {}
     },
+    "public._recordings_v": {
+      "checkConstraints": {},
+      "columns": {
+        "autosave": {
+          "name": "autosave",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "boolean"
+        },
+        "created_at": {
+          "default": "now()",
+          "name": "created_at",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        },
+        "id": {
+          "name": "id",
+          "notNull": true,
+          "primaryKey": true,
+          "type": "uuid"
+        },
+        "latest": {
+          "name": "latest",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "boolean"
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "uuid"
+        },
+        "updated_at": {
+          "default": "now()",
+          "name": "updated_at",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        },
+        "version__status": {
+          "default": "'draft'",
+          "name": "version__status",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "enum__recordings_v_version_status",
+          "typeSchema": "public"
+        },
+        "version_audio_id": {
+          "name": "version_audio_id",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "uuid"
+        },
+        "version_cover_id": {
+          "name": "version_cover_id",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "uuid"
+        },
+        "version_created_at": {
+          "name": "version_created_at",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        },
+        "version_description": {
+          "name": "version_description",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "jsonb"
+        },
+        "version_published_at": {
+          "name": "version_published_at",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        },
+        "version_show_id": {
+          "name": "version_show_id",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "uuid"
+        },
+        "version_slug": {
+          "name": "version_slug",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "version_title": {
+          "name": "version_title",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "version_updated_at": {
+          "name": "version_updated_at",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "foreignKeys": {
+        "_recordings_v_parent_id_recordings_id_fk": {
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
+          "name": "_recordings_v_parent_id_recordings_id_fk",
+          "onDelete": "set null",
+          "onUpdate": "no action",
+          "tableFrom": "_recordings_v",
+          "tableTo": "recordings"
+        },
+        "_recordings_v_version_audio_id_audio_id_fk": {
+          "columnsFrom": ["version_audio_id"],
+          "columnsTo": ["id"],
+          "name": "_recordings_v_version_audio_id_audio_id_fk",
+          "onDelete": "set null",
+          "onUpdate": "no action",
+          "tableFrom": "_recordings_v",
+          "tableTo": "audio"
+        },
+        "_recordings_v_version_cover_id_images_id_fk": {
+          "columnsFrom": ["version_cover_id"],
+          "columnsTo": ["id"],
+          "name": "_recordings_v_version_cover_id_images_id_fk",
+          "onDelete": "set null",
+          "onUpdate": "no action",
+          "tableFrom": "_recordings_v",
+          "tableTo": "images"
+        },
+        "_recordings_v_version_show_id_shows_id_fk": {
+          "columnsFrom": ["version_show_id"],
+          "columnsTo": ["id"],
+          "name": "_recordings_v_version_show_id_shows_id_fk",
+          "onDelete": "set null",
+          "onUpdate": "no action",
+          "tableFrom": "_recordings_v",
+          "tableTo": "shows"
+        }
+      },
+      "indexes": {
+        "_recordings_v_autosave_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "autosave",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_recordings_v_autosave_idx",
+          "with": {}
+        },
+        "_recordings_v_created_at_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "created_at",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_recordings_v_created_at_idx",
+          "with": {}
+        },
+        "_recordings_v_latest_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "latest",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_recordings_v_latest_idx",
+          "with": {}
+        },
+        "_recordings_v_parent_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "parent_id",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_recordings_v_parent_idx",
+          "with": {}
+        },
+        "_recordings_v_updated_at_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "updated_at",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_recordings_v_updated_at_idx",
+          "with": {}
+        },
+        "_recordings_v_version_version__status_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "version__status",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_recordings_v_version_version__status_idx",
+          "with": {}
+        },
+        "_recordings_v_version_version_audio_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "version_audio_id",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_recordings_v_version_version_audio_idx",
+          "with": {}
+        },
+        "_recordings_v_version_version_cover_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "version_cover_id",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_recordings_v_version_version_cover_idx",
+          "with": {}
+        },
+        "_recordings_v_version_version_created_at_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "version_created_at",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_recordings_v_version_version_created_at_idx",
+          "with": {}
+        },
+        "_recordings_v_version_version_published_at_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "version_published_at",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_recordings_v_version_version_published_at_idx",
+          "with": {}
+        },
+        "_recordings_v_version_version_show_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "version_show_id",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_recordings_v_version_version_show_idx",
+          "with": {}
+        },
+        "_recordings_v_version_version_slug_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "version_slug",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_recordings_v_version_version_slug_idx",
+          "with": {}
+        },
+        "_recordings_v_version_version_updated_at_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "version_updated_at",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_recordings_v_version_version_updated_at_idx",
+          "with": {}
+        }
+      },
+      "isRLSEnabled": false,
+      "name": "_recordings_v",
+      "policies": {},
+      "schema": "",
+      "uniqueConstraints": {}
+    },
+    "public._recordings_v_texts": {
+      "checkConstraints": {},
+      "columns": {
+        "id": {
+          "name": "id",
+          "notNull": true,
+          "primaryKey": true,
+          "type": "serial"
+        },
+        "order": {
+          "name": "order",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "integer"
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "uuid"
+        },
+        "path": {
+          "name": "path",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "text": {
+          "name": "text",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "foreignKeys": {
+        "_recordings_v_texts_parent_fk": {
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
+          "name": "_recordings_v_texts_parent_fk",
+          "onDelete": "cascade",
+          "onUpdate": "no action",
+          "tableFrom": "_recordings_v_texts",
+          "tableTo": "_recordings_v"
+        }
+      },
+      "indexes": {
+        "_recordings_v_texts_order_parent": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "order",
+              "isExpression": false,
+              "nulls": "last"
+            },
+            {
+              "asc": true,
+              "expression": "parent_id",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "_recordings_v_texts_order_parent",
+          "with": {}
+        }
+      },
+      "isRLSEnabled": false,
+      "name": "_recordings_v_texts",
+      "policies": {},
+      "schema": "",
+      "uniqueConstraints": {}
+    },
     "public._shows_v": {
       "checkConstraints": {},
       "columns": {
@@ -2836,6 +3267,152 @@
       "schema": "",
       "uniqueConstraints": {}
     },
+    "public.audio": {
+      "checkConstraints": {},
+      "columns": {
+        "_objectkey": {
+          "name": "_objectkey",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "created_at": {
+          "default": "now()",
+          "name": "created_at",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        },
+        "filename": {
+          "name": "filename",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "filesize": {
+          "name": "filesize",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "numeric"
+        },
+        "focal_x": {
+          "name": "focal_x",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "numeric"
+        },
+        "focal_y": {
+          "name": "focal_y",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "numeric"
+        },
+        "height": {
+          "name": "height",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "numeric"
+        },
+        "id": {
+          "name": "id",
+          "notNull": true,
+          "primaryKey": true,
+          "type": "uuid"
+        },
+        "mime_type": {
+          "name": "mime_type",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "prefix": {
+          "default": "'audio'",
+          "name": "prefix",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "thumbnail_u_r_l": {
+          "name": "thumbnail_u_r_l",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "updated_at": {
+          "default": "now()",
+          "name": "updated_at",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        },
+        "url": {
+          "name": "url",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "width": {
+          "name": "width",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "numeric"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "foreignKeys": {},
+      "indexes": {
+        "audio_created_at_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "created_at",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "audio_created_at_idx",
+          "with": {}
+        },
+        "audio_filename_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "filename",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": true,
+          "method": "btree",
+          "name": "audio_filename_idx",
+          "with": {}
+        },
+        "audio_updated_at_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "updated_at",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "audio_updated_at_idx",
+          "with": {}
+        }
+      },
+      "isRLSEnabled": false,
+      "name": "audio",
+      "policies": {},
+      "schema": "",
+      "uniqueConstraints": {}
+    },
     "public.images": {
       "checkConstraints": {},
       "columns": {
@@ -3446,6 +4023,12 @@
           "primaryKey": false,
           "type": "uuid"
         },
+        "audio_id": {
+          "name": "audio_id",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "uuid"
+        },
         "id": {
           "name": "id",
           "notNull": true,
@@ -3482,6 +4065,12 @@
           "primaryKey": false,
           "type": "varchar"
         },
+        "recordings_id": {
+          "name": "recordings_id",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "uuid"
+        },
         "shows_id": {
           "name": "shows_id",
           "notNull": false,
@@ -3515,6 +4104,15 @@
           "tableFrom": "payload_locked_documents_rels",
           "tableTo": "articles"
         },
+        "payload_locked_documents_rels_audio_fk": {
+          "columnsFrom": ["audio_id"],
+          "columnsTo": ["id"],
+          "name": "payload_locked_documents_rels_audio_fk",
+          "onDelete": "cascade",
+          "onUpdate": "no action",
+          "tableFrom": "payload_locked_documents_rels",
+          "tableTo": "audio"
+        },
         "payload_locked_documents_rels_images_fk": {
           "columnsFrom": ["images_id"],
           "columnsTo": ["id"],
@@ -3541,6 +4139,15 @@
           "onUpdate": "no action",
           "tableFrom": "payload_locked_documents_rels",
           "tableTo": "payload_locked_documents"
+        },
+        "payload_locked_documents_rels_recordings_fk": {
+          "columnsFrom": ["recordings_id"],
+          "columnsTo": ["id"],
+          "name": "payload_locked_documents_rels_recordings_fk",
+          "onDelete": "cascade",
+          "onUpdate": "no action",
+          "tableFrom": "payload_locked_documents_rels",
+          "tableTo": "recordings"
         },
         "payload_locked_documents_rels_shows_fk": {
           "columnsFrom": ["shows_id"],
@@ -3590,6 +4197,21 @@
           "isUnique": false,
           "method": "btree",
           "name": "payload_locked_documents_rels_articles_id_idx",
+          "with": {}
+        },
+        "payload_locked_documents_rels_audio_id_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "audio_id",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "payload_locked_documents_rels_audio_id_idx",
           "with": {}
         },
         "payload_locked_documents_rels_images_id_idx": {
@@ -3665,6 +4287,21 @@
           "isUnique": false,
           "method": "btree",
           "name": "payload_locked_documents_rels_path_idx",
+          "with": {}
+        },
+        "payload_locked_documents_rels_recordings_id_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "recordings_id",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "payload_locked_documents_rels_recordings_id_idx",
           "with": {}
         },
         "payload_locked_documents_rels_shows_id_idx": {
@@ -3990,6 +4627,313 @@
       },
       "isRLSEnabled": false,
       "name": "payload_preferences_rels",
+      "policies": {},
+      "schema": "",
+      "uniqueConstraints": {}
+    },
+    "public.recordings": {
+      "checkConstraints": {},
+      "columns": {
+        "_status": {
+          "default": "'draft'",
+          "name": "_status",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "enum_recordings_status",
+          "typeSchema": "public"
+        },
+        "audio_id": {
+          "name": "audio_id",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "uuid"
+        },
+        "cover_id": {
+          "name": "cover_id",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "uuid"
+        },
+        "created_at": {
+          "default": "now()",
+          "name": "created_at",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        },
+        "description": {
+          "name": "description",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "jsonb"
+        },
+        "id": {
+          "name": "id",
+          "notNull": true,
+          "primaryKey": true,
+          "type": "uuid"
+        },
+        "published_at": {
+          "name": "published_at",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        },
+        "show_id": {
+          "name": "show_id",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "uuid"
+        },
+        "slug": {
+          "name": "slug",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "title": {
+          "name": "title",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "updated_at": {
+          "default": "now()",
+          "name": "updated_at",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "timestamp(3) with time zone"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "foreignKeys": {
+        "recordings_audio_id_audio_id_fk": {
+          "columnsFrom": ["audio_id"],
+          "columnsTo": ["id"],
+          "name": "recordings_audio_id_audio_id_fk",
+          "onDelete": "set null",
+          "onUpdate": "no action",
+          "tableFrom": "recordings",
+          "tableTo": "audio"
+        },
+        "recordings_cover_id_images_id_fk": {
+          "columnsFrom": ["cover_id"],
+          "columnsTo": ["id"],
+          "name": "recordings_cover_id_images_id_fk",
+          "onDelete": "set null",
+          "onUpdate": "no action",
+          "tableFrom": "recordings",
+          "tableTo": "images"
+        },
+        "recordings_show_id_shows_id_fk": {
+          "columnsFrom": ["show_id"],
+          "columnsTo": ["id"],
+          "name": "recordings_show_id_shows_id_fk",
+          "onDelete": "set null",
+          "onUpdate": "no action",
+          "tableFrom": "recordings",
+          "tableTo": "shows"
+        }
+      },
+      "indexes": {
+        "recordings__status_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "_status",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "recordings__status_idx",
+          "with": {}
+        },
+        "recordings_audio_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "audio_id",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "recordings_audio_idx",
+          "with": {}
+        },
+        "recordings_cover_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "cover_id",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "recordings_cover_idx",
+          "with": {}
+        },
+        "recordings_created_at_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "created_at",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "recordings_created_at_idx",
+          "with": {}
+        },
+        "recordings_published_at_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "published_at",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "recordings_published_at_idx",
+          "with": {}
+        },
+        "recordings_show_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "show_id",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "recordings_show_idx",
+          "with": {}
+        },
+        "recordings_slug_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "slug",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": true,
+          "method": "btree",
+          "name": "recordings_slug_idx",
+          "with": {}
+        },
+        "recordings_updated_at_idx": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "updated_at",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "recordings_updated_at_idx",
+          "with": {}
+        }
+      },
+      "isRLSEnabled": false,
+      "name": "recordings",
+      "policies": {},
+      "schema": "",
+      "uniqueConstraints": {}
+    },
+    "public.recordings_texts": {
+      "checkConstraints": {},
+      "columns": {
+        "id": {
+          "name": "id",
+          "notNull": true,
+          "primaryKey": true,
+          "type": "serial"
+        },
+        "order": {
+          "name": "order",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "integer"
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "uuid"
+        },
+        "path": {
+          "name": "path",
+          "notNull": true,
+          "primaryKey": false,
+          "type": "varchar"
+        },
+        "text": {
+          "name": "text",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "foreignKeys": {
+        "recordings_texts_parent_fk": {
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
+          "name": "recordings_texts_parent_fk",
+          "onDelete": "cascade",
+          "onUpdate": "no action",
+          "tableFrom": "recordings_texts",
+          "tableTo": "recordings"
+        }
+      },
+      "indexes": {
+        "recordings_texts_order_parent": {
+          "columns": [
+            {
+              "asc": true,
+              "expression": "order",
+              "isExpression": false,
+              "nulls": "last"
+            },
+            {
+              "asc": true,
+              "expression": "parent_id",
+              "isExpression": false,
+              "nulls": "last"
+            }
+          ],
+          "concurrently": false,
+          "isUnique": false,
+          "method": "btree",
+          "name": "recordings_texts_order_parent",
+          "with": {}
+        }
+      },
+      "isRLSEnabled": false,
+      "name": "recordings_texts",
       "policies": {},
       "schema": "",
       "uniqueConstraints": {}

@@ -109,7 +109,13 @@ export default buildConfig({
 
       LinkFeature({
         // Allow internal links only to selected collections
-        enabledCollections: ["albums", "articles", "members", "shows"],
+        enabledCollections: [
+          "albums",
+          "articles",
+          "members",
+          "recordings",
+          "shows",
+        ],
       }),
 
       UploadFeature({
@@ -228,5 +234,15 @@ export default buildConfig({
 
     // Change default types location
     outputFile: path.resolve("src/server/payload/types.ts"),
+  },
+
+  upload: {
+    limits: {
+      // Limit size of each uploaded file
+      fileSize: config.uploads.limit,
+    },
+
+    // Limit size of whole requests
+    requestSizeLimit: config.uploads.limit,
   },
 });
