@@ -1,8 +1,8 @@
 import type { CollectionConfig } from "payload";
 
-import { publishedAccess } from "../../../../access/published";
-import { publishedAtField } from "../../../../fields/published-at";
-import { slugFields } from "../../../../fields/slug";
+import { publishedAccess } from "../../../../lib/access/published-access";
+import { publishedAtField } from "../../../../lib/fields/published-at-field";
+import { slugFields } from "../../../../lib/fields/slug-fields";
 
 export const albums = {
   access: {

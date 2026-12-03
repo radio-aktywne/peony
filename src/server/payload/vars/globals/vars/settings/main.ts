@@ -1,6 +1,6 @@
 import type { GlobalConfig } from "payload";
 
-import { urlField } from "../../../../fields/url";
+import { urlField } from "../../../../lib/fields/url-field";
 
 export const settings = {
   access: {
