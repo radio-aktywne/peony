@@ -156,7 +156,12 @@ export interface Album {
    */
   publishedAt?: string | null;
   reviewers?: (string | Member)[] | null;
+  url?: string | null;
   cover?: (string | null) | Image;
+  /**
+   * A short summary of the content
+   */
+  lead: string;
   description?: {
     root: {
       type: string;
@@ -263,6 +268,10 @@ export interface Article {
   publishedAt?: string | null;
   authors?: (string | Member)[] | null;
   cover?: (string | null) | Image;
+  /**
+   * A short summary of the content
+   */
+  lead: string;
   content: {
     root: {
       type: string;
@@ -321,6 +330,10 @@ export interface Recording {
   audio: string | Audio;
   show?: (string | null) | Show;
   cover?: (string | null) | Image;
+  /**
+   * A short summary of the content
+   */
+  lead: string;
   description?: {
     root: {
       type: string;
@@ -358,6 +371,10 @@ export interface Show {
   ended?: boolean | null;
   hosts?: (string | Member)[] | null;
   cover?: (string | null) | Image;
+  /**
+   * A short summary of the content
+   */
+  lead: string;
   description?: {
     root: {
       type: string;
@@ -498,7 +515,9 @@ export interface AlbumsSelect<T extends boolean = true> {
   previousSlugs?: T;
   publishedAt?: T;
   reviewers?: T;
+  url?: T;
   cover?: T;
+  lead?: T;
   description?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -515,6 +534,7 @@ export interface ArticlesSelect<T extends boolean = true> {
   publishedAt?: T;
   authors?: T;
   cover?: T;
+  lead?: T;
   content?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -602,6 +622,7 @@ export interface RecordingsSelect<T extends boolean = true> {
   audio?: T;
   show?: T;
   cover?: T;
+  lead?: T;
   description?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -618,6 +639,7 @@ export interface ShowsSelect<T extends boolean = true> {
   ended?: T;
   hosts?: T;
   cover?: T;
+  lead?: T;
   description?: T;
   updatedAt?: T;
   createdAt?: T;

@@ -67,7 +67,7 @@
       "values": ["draft", "published"]
     }
   },
-  "id": "40486a7f-06e0-46d0-9c5a-b5970367d8a2",
+  "id": "2e3a5f8b-0963-40af-9b91-83afe9ad0a8f",
   "policies": {},
   "prevId": "00000000-0000-0000-0000-000000000000",
   "roles": {},
@@ -294,6 +294,12 @@
           "primaryKey": false,
           "type": "jsonb"
         },
+        "version_lead": {
+          "name": "version_lead",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
         "version_published_at": {
           "name": "version_published_at",
           "notNull": false,
@@ -317,6 +323,12 @@
           "notNull": false,
           "primaryKey": false,
           "type": "timestamp(3) with time zone"
+        },
+        "version_url": {
+          "name": "version_url",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
         }
       },
       "compositePrimaryKeys": {},
@@ -777,6 +789,12 @@
           "notNull": false,
           "primaryKey": false,
           "type": "timestamp(3) with time zone"
+        },
+        "version_lead": {
+          "name": "version_lead",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
         },
         "version_published_at": {
           "name": "version_published_at",
@@ -1642,6 +1660,12 @@
           "primaryKey": false,
           "type": "jsonb"
         },
+        "version_lead": {
+          "name": "version_lead",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
         "version_published_at": {
           "name": "version_published_at",
           "notNull": false,
@@ -2063,6 +2087,12 @@
           "notNull": false,
           "primaryKey": false,
           "type": "boolean"
+        },
+        "version_lead": {
+          "name": "version_lead",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
         },
         "version_slug": {
           "name": "version_slug",
@@ -2563,6 +2593,12 @@
           "primaryKey": true,
           "type": "uuid"
         },
+        "lead": {
+          "name": "lead",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
         "published_at": {
           "name": "published_at",
           "notNull": false,
@@ -2587,6 +2623,12 @@
           "notNull": true,
           "primaryKey": false,
           "type": "timestamp(3) with time zone"
+        },
+        "url": {
+          "name": "url",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
         }
       },
       "compositePrimaryKeys": {},
@@ -2932,6 +2974,12 @@
           "notNull": true,
           "primaryKey": true,
           "type": "uuid"
+        },
+        "lead": {
+          "name": "lead",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
         },
         "published_at": {
           "name": "published_at",
@@ -4673,6 +4721,12 @@
           "primaryKey": true,
           "type": "uuid"
         },
+        "lead": {
+          "name": "lead",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
+        },
         "published_at": {
           "name": "published_at",
           "notNull": false,
@@ -5431,6 +5485,12 @@
           "notNull": true,
           "primaryKey": true,
           "type": "uuid"
+        },
+        "lead": {
+          "name": "lead",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "varchar"
         },
         "slug": {
           "name": "slug",

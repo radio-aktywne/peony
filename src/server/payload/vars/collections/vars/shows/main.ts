@@ -1,6 +1,7 @@
 import type { CollectionConfig } from "payload";
 
 import { publishedAccess } from "../../../../lib/access/published-access";
+import { leadField } from "../../../../lib/fields/lead-field";
 import { slugFields } from "../../../../lib/fields/slug-fields";
 
 export const shows = {
@@ -101,6 +102,8 @@ export const shows = {
       relationTo: "images",
       type: "upload",
     },
+
+    leadField(),
 
     {
       label: {
