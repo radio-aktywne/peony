@@ -1,8 +1,10 @@
 import type { CollectionConfig } from "payload";
 
 import { publishedAccess } from "../../../../lib/access/published-access";
+import { leadField } from "../../../../lib/fields/lead-field";
 import { publishedAtField } from "../../../../lib/fields/published-at-field";
 import { slugFields } from "../../../../lib/fields/slug-fields";
+import { urlField } from "../../../../lib/fields/url-field";
 
 export const albums = {
   access: {
@@ -63,6 +65,11 @@ export const albums = {
       type: "relationship",
     },
 
+    urlField({
+      label: { en: "Album link", pl: "Link do płyty" },
+      name: "url",
+    }),
+
     {
       // Exclude image types that can't be used in link previews
       filterOptions: {
@@ -80,6 +87,8 @@ export const albums = {
       relationTo: "images",
       type: "upload",
     },
+
+    leadField(),
 
     {
       label: {
