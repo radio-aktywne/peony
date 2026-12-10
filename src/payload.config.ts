@@ -28,6 +28,7 @@ import sharp from "sharp";
 import packageJson from "../package.json";
 import { createUrl } from "./common/generic/lib/create-url";
 import { loadConfig } from "./server/config/lib/load-config";
+import { specificationModifier } from "./server/payload/lib/openapi/specification-modifier";
 import { selfFetch } from "./server/payload/lib/plugins/self-fetch";
 import { payloadBlocks } from "./server/payload/vars/blocks";
 import { payloadCollections } from "./server/payload/vars/collections";
@@ -168,6 +169,9 @@ export default buildConfig({
 
     // Serve OpenAPI specification
     openapi({
+      // Correct the generated specification
+      adjustGeneratedSpec: specificationModifier(),
+
       filters: {
         // Exclude users from the specification
         excludeCollections: ["users"],
