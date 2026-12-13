@@ -18,8 +18,7 @@ import {
   UploadFeature,
 } from "@payloadcms/richtext-lexical";
 import { s3Storage } from "@payloadcms/storage-s3";
-import { en } from "@payloadcms/translations/languages/en";
-import { pl } from "@payloadcms/translations/languages/pl";
+import { mapValues } from "es-toolkit/object";
 import path from "node:path";
 import { buildConfig } from "payload";
 import { openapi } from "payload-oapi";
@@ -27,6 +26,7 @@ import sharp from "sharp";
 
 import packageJson from "../package.json";
 import { createUrl } from "./common/generic/lib/create-url";
+import { commonLocalizationConstants } from "./common/localization/constants";
 import { loadConfig } from "./server/config/lib/load-config";
 import { specificationModifier } from "./server/payload/lib/openapi/specification-modifier";
 import { selfFetch } from "./server/payload/lib/plugins/self-fetch";
@@ -156,14 +156,14 @@ export default buildConfig({
   },
 
   i18n: {
-    // Use selected language when no supported language is requested
+    // Use default language when no supported language is requested
     fallbackLanguage: config.localization.locales.default,
 
-    // Enable English and Polish in admin panel
-    supportedLanguages: {
-      en: en,
-      pl: pl,
-    },
+    // Enable supported languages in admin panel
+    supportedLanguages: mapValues(
+      commonLocalizationConstants.locales.data,
+      (data) => data.payload,
+    ),
   },
 
   plugins: [
