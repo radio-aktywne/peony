@@ -15,7 +15,7 @@ import { isPlainObject } from "es-toolkit/predicate";
 import { traverseFields } from "payload";
 import { getSelectMode } from "payload/shared";
 
-import type { RequestBody, Schema, Specification } from "./types";
+import type { Parameter, RequestBody, Schema, Specification } from "./types";
 
 import { constants } from "./constants";
 
@@ -43,6 +43,114 @@ export function getName(specification: Specification, path: string) {
     : undefined;
 }
 
+export function getGlobalName(specification: Specification, path: string) {
+  const response = specification.paths?.[path]?.get?.responses?.["200"];
+  const name = isReference(response)
+    ? response.$ref.replace(constants.prefixes.responses, "")
+    : undefined;
+
+  return name?.endsWith(constants.suffixes.response)
+    ? name.slice(0, -constants.suffixes.response.length)
+    : undefined;
+}
+
+export function getQuery(parameters: Parameter[]) {
+  return Object.fromEntries(
+    parameters.flatMap((parameter) =>
+      !isReference(parameter) &&
+      parameter.schema &&
+      ["sort", "where"].includes(parameter.name)
+        ? [[parameter.name, parameter.schema]]
+        : [],
+    ),
+  );
+}
+
+function getJoin(query: ReturnType<typeof getQuery>): Schema {
+  return {
+    oneOf: [
+      { const: false, type: "boolean" },
+      {
+        additionalProperties: false,
+        properties: {
+          count: { type: "boolean" },
+          limit: { type: "number" },
+          page: { type: "number" },
+          ...query,
+        },
+        type: "object",
+      },
+    ],
+  };
+}
+
+export function getJoins(
+  fields: Field[],
+  config: SanitizedConfig,
+  queries: { [slug: string]: ReturnType<typeof getQuery> },
+): Schema | undefined {
+  const joins: [string, Schema][] = [];
+
+  traverseFields({
+    callback: ({ field, next, parentPath }) => {
+      if ("hidden" in field && field.hidden) return next?.();
+      if (field.type !== "join" || Array.isArray(field.collection)) return;
+
+      joins.push([
+        `${parentPath}${field.name}`,
+        getJoin(queries[field.collection] ?? {}),
+      ]);
+    },
+    config: config,
+    fields: fields,
+  });
+
+  return joins.length > 0
+    ? {
+        additionalProperties: false,
+        properties: Object.fromEntries(joins),
+        type: "object",
+      }
+    : undefined;
+}
+
+export function getPopulate(
+  collections: { config: SanitizedCollectionConfig; name: string }[],
+) {
+  return {
+    additionalProperties: false,
+    properties: Object.fromEntries(
+      collections.map(({ config, name }) => [
+        config.slug,
+        {
+          $ref: `${constants.prefixes.schemas}${name}${constants.suffixes.select}`,
+        },
+      ]),
+    ),
+    type: "object",
+  };
+}
+
+function getParameter(name: string, schema: string) {
+  return {
+    in: "query",
+    name: name,
+    schema: { $ref: `${constants.prefixes.schemas}${schema}` },
+    style: "deepObject",
+  };
+}
+
+export function getParameters(name: string, joins: { [name: string]: Schema }) {
+  const select = `${name}${constants.suffixes.select}`;
+  const join = `${name}${constants.suffixes.joins}`;
+
+  return [
+    getParameter("select", select),
+    getParameter("populate", constants.names.populate),
+    ...(join in joins ? [getParameter("joins", join)] : []),
+  ];
+}
+
 export function link(specification: Specification, names: string[]) {
   const refs = names.map((name) => `${constants.prefixes.schemas}${name}`);
 
@@ -50,7 +158,7 @@ export function link(specification: Specification, names: string[]) {
     key === "oneOf" && Array.isArray(value)
       ? value.map((item: unknown) =>
           isReference(item) && refs.includes(item.$ref)
-            ? { $ref: `${item.$ref}Reference` }
+            ? { $ref: `${item.$ref}${constants.suffixes.reference}` }
             : cloneDeepWith(item, relink),
         )
       : undefined;
