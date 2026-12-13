@@ -4,12 +4,18 @@ import type {
   SanitizedConfig,
 } from "payload";
 
-import { cloneDeepWith, mapValues, pickBy, toMerged } from "es-toolkit/object";
+import {
+  cloneDeepWith,
+  mapValues,
+  omit,
+  pickBy,
+  toMerged,
+} from "es-toolkit/object";
 import { isPlainObject } from "es-toolkit/predicate";
 import { traverseFields } from "payload";
 import { getSelectMode } from "payload/shared";
 
-import type { Schema, Specification } from "./types";
+import type { RequestBody, Schema, Specification } from "./types";
 
 import { constants } from "./constants";
 
@@ -79,6 +85,35 @@ export function getReference(
     ),
     required: schema.required?.filter((key) => key in properties),
     title: `${schema.title} reference`,
+  };
+}
+
+export function getRequestBody(
+  requestBody: RequestBody,
+  { flattenedFields }: SanitizedCollectionConfig,
+) {
+  if (isReference(requestBody)) return requestBody;
+
+  const joins = flattenedFields
+    .filter((field) => field.type === "join")
+    .map((field) => field.name);
+
+  return {
+    ...requestBody,
+    content: mapValues(requestBody.content, (media) =>
+      media.schema && "properties" in media.schema
+        ? {
+            ...media,
+            schema: {
+              ...media.schema,
+              properties: omit(media.schema.properties ?? {}, joins),
+              required: media.schema.required?.filter(
+                (key) => !joins.includes(key),
+              ),
+            },
+          }
+        : media,
+    ),
   };
 }
 
