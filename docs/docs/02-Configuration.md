@@ -37,6 +37,10 @@ You can configure the app at runtime using various environment variables:
 - `PEONY__JADE__S3__USER` -
   user to authenticate with the S3 API of the jade database
   (default: `readwrite`)
+- `PEONY__LOCALIZATION__LOCALES__DEFAULT` -
+  locale to use when neither the user's preferred locale
+  nor the locales accepted by the client are supported
+  (default: `pl`)
 - `PEONY__SECRET` -
   secret for signing and encryption
   (default: `XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX`)

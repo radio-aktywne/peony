@@ -65,6 +65,15 @@ export const ConfigSchemas = {
             .prefault({}),
         })
         .prefault({}),
+      localization: z
+        .object({
+          locales: z
+            .object({
+              default: z.enum(["en", "pl"]).default("pl"),
+            })
+            .prefault({}),
+        })
+        .prefault({}),
       secret: z.string().default("XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"),
       server: z
         .object({
