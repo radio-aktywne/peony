@@ -156,6 +156,9 @@ export default buildConfig({
   },
 
   i18n: {
+    // Use selected language when no supported language is requested
+    fallbackLanguage: config.localization.locales.default,
+
     // Enable English and Polish in admin panel
     supportedLanguages: {
       en: en,
