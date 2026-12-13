@@ -6,7 +6,13 @@ import type {
 } from "./types";
 
 import { constants } from "./constants";
-import { getFilters, getName, getReference, link } from "./utils";
+import {
+  getFilters,
+  getName,
+  getReference,
+  getRequestBody,
+  link,
+} from "./utils";
 
 export function specificationModifier({}: SpecificationModifierInput = {}): SpecificationModifierOutput {
   return (specification, { payload }) => {
@@ -15,6 +21,7 @@ export function specificationModifier({}: SpecificationModifierInput = {}): Spec
     } as const;
 
     const paths = specification.paths ?? {};
+    const requestBodies = specification.components?.requestBodies ?? {};
     const responses = specification.components?.responses ?? {};
     const schemas = specification.components?.schemas ?? {};
 
@@ -49,6 +56,15 @@ export function specificationModifier({}: SpecificationModifierInput = {}): Spec
       ]),
     );
 
+    const bodies = Object.fromEntries(
+      collections.flatMap(({ config, name }) =>
+        [`${name}RequestBody`, `${name}PatchRequestBody`].flatMap((key) => {
+          const body = requestBodies[key];
+          return body ? [[key, getRequestBody(body, config)] as const] : [];
+        }),
+      ),
+    );
+
     const finds = Object.fromEntries(
       collections
         .filter(
@@ -67,7 +83,15 @@ export function specificationModifier({}: SpecificationModifierInput = {}): Spec
         ]),
     );
 
-    const merged = toMerged(specification, {
+    const replaced = {
+      ...specification,
+      components: {
+        ...specification.components,
+        requestBodies: { ...requestBodies, ...bodies },
+      },
+    };
+
+    const merged = toMerged(replaced, {
       components: { schemas: { ...filters, ...references } },
       paths: finds,
     });
