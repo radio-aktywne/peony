@@ -108,6 +108,45 @@ export const members = {
       name: "bio",
       type: "richText",
     },
+
+    {
+      collection: "articles",
+
+      label: {
+        en: "Articles",
+        pl: "Artykuły",
+      },
+
+      name: "articles",
+      on: "authors",
+      type: "join",
+    },
+
+    {
+      collection: "albums",
+
+      label: {
+        en: "Reviewed albums",
+        pl: "Zrecenzowane płyty",
+      },
+
+      name: "albums",
+      on: "reviewers",
+      type: "join",
+    },
+
+    {
+      collection: "shows",
+
+      label: {
+        en: "Hosted shows",
+        pl: "Prowadzone audycje",
+      },
+
+      name: "shows",
+      on: "hosts",
+      type: "join",
+    },
   ],
 
   labels: {

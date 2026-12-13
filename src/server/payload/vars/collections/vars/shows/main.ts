@@ -114,6 +114,19 @@ export const shows = {
       name: "description",
       type: "richText",
     },
+
+    {
+      collection: "recordings",
+
+      label: {
+        en: "Recordings",
+        pl: "Nagrania",
+      },
+
+      name: "recordings",
+      on: "show",
+      type: "join",
+    },
   ],
 
   labels: {
