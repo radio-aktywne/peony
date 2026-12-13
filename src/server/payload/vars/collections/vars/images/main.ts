@@ -1,5 +1,7 @@
 import type { CollectionConfig } from "payload";
 
+import { measureSvg } from "../../../../lib/hooks/measure-svg";
+
 export const images = {
   access: {
     // Allow reading without authentication
@@ -18,6 +20,11 @@ export const images = {
       type: "text",
     },
   ],
+
+  hooks: {
+    // Measure SVG images correctly, because Payload misreads some of them
+    beforeChange: [measureSvg()],
+  },
 
   labels: {
     plural: {
