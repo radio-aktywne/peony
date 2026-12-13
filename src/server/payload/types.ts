@@ -80,7 +80,16 @@ export interface Config {
     "payload-preferences": PayloadPreference;
     "payload-migrations": PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    members: {
+      articles: "articles";
+      albums: "albums";
+      shows: "shows";
+    };
+    shows: {
+      recordings: "recordings";
+    };
+  };
   collectionsSelect: {
     albums: AlbumsSelect<false> | AlbumsSelect<true>;
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
@@ -215,6 +224,21 @@ export interface Member {
     };
     [k: string]: unknown;
   } | null;
+  articles?: {
+    docs?: (string | Article)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  albums?: {
+    docs?: (string | Album)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  shows?: {
+    docs?: (string | Show)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
   _status?: ("draft" | "published") | null;
@@ -293,23 +317,49 @@ export interface Article {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "audio".
+ * via the `definition` "shows".
  */
-export interface Audio {
+export interface Show {
   id: string;
-  prefix?: string | null;
-  _objectKey?: string | null;
+  title: string;
+  /**
+   * Created automatically, but can be changed
+   */
+  slug: string;
+  previousSlugs?: string[] | null;
+  /**
+   * No longer on air
+   */
+  ended?: boolean | null;
+  hosts?: (string | Member)[] | null;
+  cover?: (string | null) | Image;
+  /**
+   * A short summary of the content
+   */
+  lead: string;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ("ltr" | "rtl") | null;
+      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  recordings?: {
+    docs?: (string | Recording)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
+  _status?: ("draft" | "published") | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -355,44 +405,23 @@ export interface Recording {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "shows".
+ * via the `definition` "audio".
  */
-export interface Show {
+export interface Audio {
   id: string;
-  title: string;
-  /**
-   * Created automatically, but can be changed
-   */
-  slug: string;
-  previousSlugs?: string[] | null;
-  /**
-   * No longer on air
-   */
-  ended?: boolean | null;
-  hosts?: (string | Member)[] | null;
-  cover?: (string | null) | Image;
-  /**
-   * A short summary of the content
-   */
-  lead: string;
-  description?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ("ltr" | "rtl") | null;
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | "";
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
-  _status?: ("draft" | "published") | null;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -606,6 +635,9 @@ export interface MembersSelect<T extends boolean = true> {
   role?: T;
   photo?: T;
   bio?: T;
+  articles?: T;
+  albums?: T;
+  shows?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -641,6 +673,7 @@ export interface ShowsSelect<T extends boolean = true> {
   cover?: T;
   lead?: T;
   description?: T;
+  recordings?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
