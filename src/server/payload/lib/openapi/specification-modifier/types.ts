@@ -6,6 +6,10 @@ export type Schema = NonNullable<
   NonNullable<Specification["components"]>["schemas"]
 >[string];
 
+export type Parameter = NonNullable<
+  NonNullable<NonNullable<Specification["paths"]>[string]>["parameters"]
+>[number];
+
 export type RequestBody = NonNullable<
   NonNullable<Specification["components"]>["requestBodies"]
 >[string];
