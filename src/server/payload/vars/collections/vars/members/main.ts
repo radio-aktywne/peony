@@ -54,7 +54,7 @@ export const members = {
       admin: {
         description: {
           en: "Not shown among current members, but links elsewhere still work",
-          pl: "Nie pojawia się wśród obecnych członków, ale linki w innych miejscach nadal działają",
+          pl: "Nie pojawia się wśród obecnych radiowców, ale linki w innych miejscach nadal działają",
         },
 
         position: "sidebar",
@@ -64,7 +64,7 @@ export const members = {
 
       label: {
         en: "Former member",
-        pl: "Były członek",
+        pl: "Były radiowiec",
       },
 
       name: "former",
@@ -152,12 +152,12 @@ export const members = {
   labels: {
     plural: {
       en: "Members",
-      pl: "Członkowie",
+      pl: "Radiowcy",
     },
 
     singular: {
       en: "Member",
-      pl: "Członek",
+      pl: "Radiowiec",
     },
   },
 
