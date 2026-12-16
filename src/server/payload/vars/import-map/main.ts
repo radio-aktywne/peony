@@ -17,6 +17,8 @@ import { HeadingFeatureClient as HeadingFeatureClient_e70f5e05f09f93e00b997edb1e
 import { ParagraphFeatureClient as ParagraphFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from "@payloadcms/richtext-lexical/client";
 import { InlineToolbarFeatureClient as InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from "@payloadcms/richtext-lexical/client";
 import { FixedToolbarFeatureClient as FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from "@payloadcms/richtext-lexical/client";
+import { DurationCell as DurationCell_6bf2015555a452d90fa9cfeb2a56ac0b } from "../../../../../src/client/payload/components/duration-cell";
+import { DurationField as DurationField_fa47bcd494de37861eda770d209c3f14 } from "../../../../../src/client/payload/components/duration-field";
 import { BadgeCell as BadgeCell_ea5e04b249b8a9734f6b81a8428eccab } from "../../../../../src/client/payload/components/badge-cell";
 import { TitleRowLabel as TitleRowLabel_f93f180b7429b6dce6c480de797a269b } from "../../../../../src/client/payload/components/title-row-label";
 import { Avatar as Avatar_a23a6383b9fc81e91f202f346623bd05 } from "../../../../../src/client/payload/components/avatar";
@@ -63,6 +65,10 @@ export const importMap = {
     InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#FixedToolbarFeatureClient":
     FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "/src/client/payload/components/duration-cell#DurationCell":
+    DurationCell_6bf2015555a452d90fa9cfeb2a56ac0b,
+  "/src/client/payload/components/duration-field#DurationField":
+    DurationField_fa47bcd494de37861eda770d209c3f14,
   "/src/client/payload/components/badge-cell#BadgeCell":
     BadgeCell_ea5e04b249b8a9734f6b81a8428eccab,
   "/src/client/payload/components/title-row-label#TitleRowLabel":
