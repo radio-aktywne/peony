@@ -110,6 +110,11 @@ export const members = {
     },
 
     {
+      admin: {
+        // Hide in admin panel, because it only serves API queries
+        disabled: true,
+      },
+
       collection: "articles",
 
       label: {
@@ -123,6 +128,11 @@ export const members = {
     },
 
     {
+      admin: {
+        // Hide in admin panel, because it only serves API queries
+        disabled: true,
+      },
+
       collection: "albums",
 
       label: {
@@ -136,6 +146,11 @@ export const members = {
     },
 
     {
+      admin: {
+        // Hide in admin panel, because it only serves API queries
+        disabled: true,
+      },
+
       collection: "shows",
 
       label: {
