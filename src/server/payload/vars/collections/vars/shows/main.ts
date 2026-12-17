@@ -20,6 +20,7 @@ export const shows = {
 
   // Return only selected fields when populated in other documents
   defaultPopulate: {
+    cover: true,
     slug: true,
     title: true,
   },

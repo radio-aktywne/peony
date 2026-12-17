@@ -20,6 +20,7 @@ export const members = {
   // Return only selected fields when populated in other documents
   defaultPopulate: {
     name: true,
+    photo: true,
     slug: true,
   },
 
