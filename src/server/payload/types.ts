@@ -409,6 +409,10 @@ export interface Recording {
  */
 export interface Audio {
   id: string;
+  /**
+   * Measured automatically from the file
+   */
+  duration?: number | null;
   prefix?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
@@ -574,6 +578,7 @@ export interface ArticlesSelect<T extends boolean = true> {
  * via the `definition` "audio_select".
  */
 export interface AudioSelect<T extends boolean = true> {
+  duration?: T;
   prefix?: T;
   _objectKey?: T;
   updatedAt?: T;

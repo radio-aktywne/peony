@@ -146,6 +146,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   
   CREATE TABLE "audio" (
   	"id" uuid PRIMARY KEY NOT NULL,
+  	"duration" numeric,
   	"prefix" varchar DEFAULT 'audio',
   	"_objectkey" varchar,
   	"updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
