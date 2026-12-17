@@ -67,7 +67,7 @@
       "values": ["draft", "published"]
     }
   },
-  "id": "2e3a5f8b-0963-40af-9b91-83afe9ad0a8f",
+  "id": "871ab80f-2a5b-46ca-b23c-4b1af5bda71a",
   "policies": {},
   "prevId": "00000000-0000-0000-0000-000000000000",
   "roles": {},
@@ -3330,6 +3330,12 @@
           "notNull": true,
           "primaryKey": false,
           "type": "timestamp(3) with time zone"
+        },
+        "duration": {
+          "name": "duration",
+          "notNull": false,
+          "primaryKey": false,
+          "type": "numeric"
         },
         "filename": {
           "name": "filename",
