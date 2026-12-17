@@ -116,6 +116,11 @@ export const shows = {
     },
 
     {
+      admin: {
+        // Hide in admin panel, because it only serves API queries
+        disabled: true,
+      },
+
       collection: "recordings",
 
       label: {
