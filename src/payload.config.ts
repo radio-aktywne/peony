@@ -164,6 +164,21 @@ export default buildConfig({
       commonLocalizationConstants.locales.data,
       (data) => data.payload,
     ),
+
+    // Fix Polish translations that leave out or misspell placeholders
+    translations: {
+      pl: {
+        general: {
+          filterWhere: "Filtruj kolekcję „{{label}}”, gdzie",
+          searchBy: "Szukaj według pola „{{label}}”",
+          titleRestored: "Pomyślnie przywrócono {{label}} {{title}}",
+        },
+
+        version: {
+          noRowsSelected: "Nie wybrano {{label}}",
+        },
+      },
+    },
   },
 
   plugins: [
