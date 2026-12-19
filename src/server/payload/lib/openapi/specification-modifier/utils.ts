@@ -199,6 +199,7 @@ export function getReference(
 export function getRequestBody(
   requestBody: RequestBody,
   { flattenedFields }: SanitizedCollectionConfig,
+  id?: Schema,
 ) {
   if (isReference(requestBody)) return requestBody;
 
@@ -214,10 +215,16 @@ export function getRequestBody(
             ...media,
             schema: {
               ...media.schema,
-              properties: omit(media.schema.properties ?? {}, joins),
-              required: media.schema.required?.filter(
-                (key) => !joins.includes(key),
-              ),
+              properties: {
+                ...(id ? { id: id } : {}),
+                ...omit(media.schema.properties ?? {}, joins),
+              },
+              required: [
+                ...(id ? ["id"] : []),
+                ...(media.schema.required ?? []).filter(
+                  (key) => !joins.includes(key),
+                ),
+              ],
             },
           }
         : media,
