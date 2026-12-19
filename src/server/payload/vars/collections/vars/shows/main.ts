@@ -116,7 +116,7 @@ export const shows = {
       },
 
       name: "lead",
-      type: "textarea",
+      type: "text",
 
       // Load on every read instead of storing
       virtual: true,
