@@ -1,7 +1,6 @@
 import type { CollectionConfig } from "payload";
 
 import { publishedAccess } from "../../../../lib/access/published-access";
-import { leadField } from "../../../../lib/fields/lead-field";
 import { slugFields } from "../../../../lib/fields/slug-fields";
 
 export const shows = {
@@ -28,16 +27,65 @@ export const shows = {
   // Show shows in alphabetical order by default
   defaultSort: "title",
 
+  // Disable duplicating, because identifiers can only be chosen when creating
+  disableDuplicate: true,
+
   fields: [
     {
       admin: {
         components: {
-          // Mark ended shows next to their titles in list view
+          // Choose the show when creating
+          Field: "/src/server/payload/components/show-field#ShowField",
+        },
+      },
+
+      label: {
+        en: "Show",
+        pl: "Audycja",
+      },
+
+      // Use custom identifiers
+      name: "id",
+
+      required: true,
+      type: "text",
+    },
+
+    {
+      admin: {
+        components: {
+          // Mark ended and missing shows in list view
           Cell: {
-            clientProps: { badge: "ended" },
-            path: "/src/client/payload/components/badge-cell#BadgeCell",
+            clientProps: {
+              ended: {
+                en: "Ended",
+                pl: "Zakończona",
+              },
+
+              missing: {
+                en: "Show not found",
+                pl: "Nie znaleziono audycji",
+              },
+            },
+
+            path: "/src/client/payload/components/show-cell#ShowCell",
+          },
+
+          // Show title or mark missing shows while editing
+          Field: {
+            clientProps: {
+              missing: {
+                en: "Show not found",
+                pl: "Nie znaleziono audycji",
+              },
+            },
+
+            path: "/src/client/payload/components/remote-field#RemoteField",
           },
         },
+
+        position: "sidebar",
+        readOnly: true,
       },
 
       label: {
@@ -45,9 +93,33 @@ export const shows = {
         pl: "Tytuł",
       },
 
+      // Keep an always empty column, because Payload uses only stored fields as document names
       name: "title",
-      required: true,
+
       type: "text",
+    },
+
+    {
+      admin: {
+        description: {
+          en: "A short summary of the content",
+          pl: "Krótkie podsumowanie treści",
+        },
+
+        position: "sidebar",
+        readOnly: true,
+      },
+
+      label: {
+        en: "Lead",
+        pl: "Wstęp",
+      },
+
+      name: "lead",
+      type: "textarea",
+
+      // Load on every read instead of storing
+      virtual: true,
     },
 
     ...slugFields({ collection: "shows", sources: ["title"] }),
@@ -104,8 +176,6 @@ export const shows = {
       type: "upload",
     },
 
-    leadField(),
-
     {
       label: {
         en: "Description",
@@ -154,6 +224,9 @@ export const shows = {
     drafts: {
       // Save drafts automatically while editing
       autosave: true,
+
+      // Require choosing the show before the first save
+      validate: true,
     },
   },
 } satisfies CollectionConfig;

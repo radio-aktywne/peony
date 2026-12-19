@@ -20,7 +20,7 @@ import {
 import { s3Storage } from "@payloadcms/storage-s3";
 import { mapValues } from "es-toolkit/object";
 import path from "node:path";
-import { buildConfig } from "payload";
+import { APIError, buildConfig } from "payload";
 import { openapi } from "payload-oapi";
 import sharp from "sharp";
 
@@ -29,10 +29,12 @@ import { createUrl } from "./common/generic/lib/create-url";
 import { commonLocalizationConstants } from "./common/localization/constants";
 import { loadConfig } from "./server/config/lib/load-config";
 import { specificationModifier } from "./server/payload/lib/openapi/specification-modifier";
+import { remoteFields } from "./server/payload/lib/plugins/remote-fields";
 import { selfFetch } from "./server/payload/lib/plugins/self-fetch";
 import { payloadBlocks } from "./server/payload/vars/blocks";
 import { payloadCollections } from "./server/payload/vars/collections";
 import { payloadGlobals } from "./server/payload/vars/globals";
+import { state } from "./server/state/vars/state";
 
 const { config } = await loadConfig();
 
@@ -182,6 +184,34 @@ export default buildConfig({
   },
 
   plugins: [
+    // Load titles and leads of shows on every read and hide shows that can't be found
+    remoteFields({
+      collection: "shows",
+      fields: ["lead", "title"],
+
+      load: async () => {
+        const { data: showsListData } =
+          await state.current.apis.beaver.showsList({
+            query: { limit: JSON.stringify(null) },
+          });
+
+        if (showsListData === undefined)
+          throw new APIError("Failed to load shows.");
+
+        const documents = Object.fromEntries(
+          showsListData.shows.map((show) => [
+            show.id,
+            { lead: show.description ?? null, title: show.title },
+          ]),
+        );
+
+        return { documents: documents };
+      },
+
+      // Filter by slugs in joins, where Payload fails to filter by identifiers
+      unique: "slug",
+    }),
+
     // Allow downloading stored files from the app itself
     selfFetch({ urls: config.urls.public }),
 

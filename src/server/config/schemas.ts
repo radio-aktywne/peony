@@ -6,6 +6,23 @@ import { commonLocalizationConstants } from "../../common/localization/constants
 export const ConfigSchemas = {
   Config: z
     .object({
+      apis: z
+        .object({
+          beaver: z
+            .object({
+              host: z.string().default("localhost"),
+              path: z.string().nullish(),
+              port: z.coerce
+                .number()
+                .min(0)
+                .max(65535)
+                .nullish()
+                .default(10500),
+              scheme: z.string().default("http"),
+            })
+            .prefault({}),
+        })
+        .prefault({}),
       debug: z.stringbool().default(true),
       identity: z
         .object({
