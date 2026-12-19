@@ -321,7 +321,11 @@ export interface Article {
  */
 export interface Show {
   id: string;
-  title: string;
+  title?: string | null;
+  /**
+   * A short summary of the content
+   */
+  lead?: string | null;
   /**
    * Created automatically, but can be changed
    */
@@ -333,10 +337,6 @@ export interface Show {
   ended?: boolean | null;
   hosts?: (string | Member)[] | null;
   cover?: (string | null) | Image;
-  /**
-   * A short summary of the content
-   */
-  lead: string;
   description?: {
     root: {
       type: string;
@@ -670,13 +670,14 @@ export interface RecordingsSelect<T extends boolean = true> {
  * via the `definition` "shows_select".
  */
 export interface ShowsSelect<T extends boolean = true> {
+  id?: T;
   title?: T;
+  lead?: T;
   slug?: T;
   previousSlugs?: T;
   ended?: T;
   hosts?: T;
   cover?: T;
-  lead?: T;
   description?: T;
   recordings?: T;
   updatedAt?: T;

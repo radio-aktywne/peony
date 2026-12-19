@@ -11,6 +11,7 @@ const files = {
   ignored: [
     "build/",
     "node_modules/",
+    "src/common/apis/",
     "src/server/payload/migrations/",
     "src/server/payload/types.ts",
     "src/server/payload/vars/import-map/main.ts",

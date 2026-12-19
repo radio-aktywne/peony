@@ -19,7 +19,10 @@ import { InlineToolbarFeatureClient as InlineToolbarFeatureClient_e70f5e05f09f93
 import { FixedToolbarFeatureClient as FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from "@payloadcms/richtext-lexical/client";
 import { DurationCell as DurationCell_6bf2015555a452d90fa9cfeb2a56ac0b } from "../../../../../src/client/payload/components/duration-cell";
 import { DurationField as DurationField_fa47bcd494de37861eda770d209c3f14 } from "../../../../../src/client/payload/components/duration-field";
-import { BadgeCell as BadgeCell_ea5e04b249b8a9734f6b81a8428eccab } from "../../../../../src/client/payload/components/badge-cell";
+import { MemberCell as MemberCell_e74a8c721e121a2d6d77529491d0a81c } from "../../../../../src/client/payload/components/member-cell";
+import { ShowField as ShowField_0532066c1bb49f7bc62f4764fb7c82c1 } from "../../../../../src/server/payload/components/show-field";
+import { ShowCell as ShowCell_0e534f20e1b049a426e4f545cc09020d } from "../../../../../src/client/payload/components/show-cell";
+import { RemoteField as RemoteField_7a216790ce89329c66dc889237b362a4 } from "../../../../../src/client/payload/components/remote-field";
 import { TitleRowLabel as TitleRowLabel_f93f180b7429b6dce6c480de797a269b } from "../../../../../src/client/payload/components/title-row-label";
 import { Avatar as Avatar_a23a6383b9fc81e91f202f346623bd05 } from "../../../../../src/client/payload/components/avatar";
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from "@payloadcms/next/rsc";
@@ -69,8 +72,14 @@ export const importMap = {
     DurationCell_6bf2015555a452d90fa9cfeb2a56ac0b,
   "/src/client/payload/components/duration-field#DurationField":
     DurationField_fa47bcd494de37861eda770d209c3f14,
-  "/src/client/payload/components/badge-cell#BadgeCell":
-    BadgeCell_ea5e04b249b8a9734f6b81a8428eccab,
+  "/src/client/payload/components/member-cell#MemberCell":
+    MemberCell_e74a8c721e121a2d6d77529491d0a81c,
+  "/src/server/payload/components/show-field#ShowField":
+    ShowField_0532066c1bb49f7bc62f4764fb7c82c1,
+  "/src/client/payload/components/show-cell#ShowCell":
+    ShowCell_0e534f20e1b049a426e4f545cc09020d,
+  "/src/client/payload/components/remote-field#RemoteField":
+    RemoteField_7a216790ce89329c66dc889237b362a4,
   "/src/client/payload/components/title-row-label#TitleRowLabel":
     TitleRowLabel_f93f180b7429b6dce6c480de797a269b,
   "/src/client/payload/components/avatar#Avatar":

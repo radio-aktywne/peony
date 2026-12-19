@@ -4,6 +4,10 @@ services:
       context: ./
       network: host
     environment:
+      - "PEONY__APIS__BEAVER__HOST=${PEONY__APIS__BEAVER__HOST:-localhost}"
+      - "PEONY__APIS__BEAVER__PATH=${PEONY__APIS__BEAVER__PATH:-}"
+      - "PEONY__APIS__BEAVER__PORT=${PEONY__APIS__BEAVER__PORT:-10500}"
+      - "PEONY__APIS__BEAVER__SCHEME=${PEONY__APIS__BEAVER__SCHEME:-http}"
       - "PEONY__DEBUG=${PEONY__DEBUG:-true}"
       - "PEONY__IDENTITY__USERS__DEBUG__ID=${PEONY__IDENTITY__USERS__DEBUG__ID:-debug}"
       - "PEONY__IDENTITY__USERS__DEBUG__TRAITS__LOCALES__PREFERRED=${PEONY__IDENTITY__USERS__DEBUG__TRAITS__LOCALES__PREFERRED:-}" # yamllint disable-line rule:line-length

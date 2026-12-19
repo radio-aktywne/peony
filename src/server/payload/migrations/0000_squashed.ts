@@ -241,7 +241,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"slug" varchar,
   	"published_at" timestamp(3) with time zone,
   	"audio_id" uuid,
-  	"show_id" uuid,
+  	"show_id" varchar,
   	"cover_id" uuid,
   	"lead" varchar,
   	"description" jsonb,
@@ -265,7 +265,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"version_slug" varchar,
   	"version_published_at" timestamp(3) with time zone,
   	"version_audio_id" uuid,
-  	"version_show_id" uuid,
+  	"version_show_id" varchar,
   	"version_cover_id" uuid,
   	"version_lead" varchar,
   	"version_description" jsonb,
@@ -287,12 +287,11 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   );
   
   CREATE TABLE "shows" (
-  	"id" uuid PRIMARY KEY NOT NULL,
+  	"id" varchar PRIMARY KEY NOT NULL,
   	"title" varchar,
   	"slug" varchar,
   	"ended" boolean DEFAULT false,
   	"cover_id" uuid,
-  	"lead" varchar,
   	"description" jsonb,
   	"updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
   	"created_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
@@ -302,7 +301,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE TABLE "shows_texts" (
   	"id" serial PRIMARY KEY NOT NULL,
   	"order" integer NOT NULL,
-  	"parent_id" uuid NOT NULL,
+  	"parent_id" varchar NOT NULL,
   	"path" varchar NOT NULL,
   	"text" varchar
   );
@@ -310,19 +309,18 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE TABLE "shows_rels" (
   	"id" serial PRIMARY KEY NOT NULL,
   	"order" integer,
-  	"parent_id" uuid NOT NULL,
+  	"parent_id" varchar NOT NULL,
   	"path" varchar NOT NULL,
   	"members_id" uuid
   );
   
   CREATE TABLE "_shows_v" (
   	"id" uuid PRIMARY KEY NOT NULL,
-  	"parent_id" uuid,
+  	"parent_id" varchar,
   	"version_title" varchar,
   	"version_slug" varchar,
   	"version_ended" boolean DEFAULT false,
   	"version_cover_id" uuid,
-  	"version_lead" varchar,
   	"version_description" jsonb,
   	"version_updated_at" timestamp(3) with time zone,
   	"version_created_at" timestamp(3) with time zone,
@@ -381,7 +379,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"images_id" uuid,
   	"members_id" uuid,
   	"recordings_id" uuid,
-  	"shows_id" uuid,
+  	"shows_id" varchar,
   	"users_id" varchar
   );
   

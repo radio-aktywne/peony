@@ -115,15 +115,25 @@ export function specificationModifier({}: SpecificationModifierInput = {}): Spec
     );
 
     const bodies = Object.fromEntries(
-      collections.flatMap(({ config, name }) =>
-        [
-          `${name}${constants.suffixes.requestBody}`,
-          `${name}${constants.suffixes.patchRequestBody}`,
-        ].flatMap((key) => {
+      collections.flatMap(({ config, name }) => {
+        const type = payload.collections[config.slug].customIDType;
+        const custom =
+          type && ({ type: type === "number" ? "number" : "string" } as const);
+
+        return [
+          {
+            id: custom,
+            key: `${name}${constants.suffixes.requestBody}`,
+          },
+          {
+            id: undefined,
+            key: `${name}${constants.suffixes.patchRequestBody}`,
+          },
+        ].flatMap(({ id, key }) => {
           const body = requestBodies[key];
-          return body ? [[key, getRequestBody(body, config)] as const] : [];
-        }),
-      ),
+          return body ? [[key, getRequestBody(body, config, id)] as const] : [];
+        });
+      }),
     );
 
     const finds = Object.fromEntries(

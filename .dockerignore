@@ -28,6 +28,7 @@ next-env.d.ts
 /.trunk/
 /.vscode/
 /docs/
+/openapi/
 /.copier-answers.yaml
 /.dockerignore
 /.envrc
@@ -38,5 +39,6 @@ next-env.d.ts
 /Dockerfile
 /eslint.config.mjs
 /LICENSE
+/openapi-ts.config.mts
 /README.md
 /Taskfile.dist.yaml

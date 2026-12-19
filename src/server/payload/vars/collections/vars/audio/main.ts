@@ -30,7 +30,6 @@ export const audio = {
         },
 
         position: "sidebar",
-
         readOnly: true,
       },
 
