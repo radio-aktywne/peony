@@ -16,6 +16,6 @@ export function leadField({}: LeadFieldInput = {}): LeadFieldOutput {
 
     name: "lead",
     required: true,
-    type: "textarea",
+    type: "text",
   };
 }
