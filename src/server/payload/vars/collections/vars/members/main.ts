@@ -33,8 +33,14 @@ export const members = {
         components: {
           // Mark former members next to their names in list view
           Cell: {
-            clientProps: { badge: "former" },
-            path: "/src/client/payload/components/badge-cell#BadgeCell",
+            clientProps: {
+              former: {
+                en: "Former member",
+                pl: "Były radiowiec",
+              },
+            },
+
+            path: "/src/client/payload/components/member-cell#MemberCell",
           },
         },
       },

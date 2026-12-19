@@ -67,7 +67,7 @@
       "values": ["draft", "published"]
     }
   },
-  "id": "871ab80f-2a5b-46ca-b23c-4b1af5bda71a",
+  "id": "f5bdb046-d662-40d3-88e6-7caa8d07f4f3",
   "policies": {},
   "prevId": "00000000-0000-0000-0000-000000000000",
   "roles": {},
@@ -1676,7 +1676,7 @@
           "name": "version_show_id",
           "notNull": false,
           "primaryKey": false,
-          "type": "uuid"
+          "type": "varchar"
         },
         "version_slug": {
           "name": "version_slug",
@@ -2046,7 +2046,7 @@
           "name": "parent_id",
           "notNull": false,
           "primaryKey": false,
-          "type": "uuid"
+          "type": "varchar"
         },
         "updated_at": {
           "default": "now()",
@@ -2087,12 +2087,6 @@
           "notNull": false,
           "primaryKey": false,
           "type": "boolean"
-        },
-        "version_lead": {
-          "name": "version_lead",
-          "notNull": false,
-          "primaryKey": false,
-          "type": "varchar"
         },
         "version_slug": {
           "name": "version_slug",
@@ -4129,7 +4123,7 @@
           "name": "shows_id",
           "notNull": false,
           "primaryKey": false,
-          "type": "uuid"
+          "type": "varchar"
         },
         "users_id": {
           "name": "users_id",
@@ -4743,7 +4737,7 @@
           "name": "show_id",
           "notNull": false,
           "primaryKey": false,
-          "type": "uuid"
+          "type": "varchar"
         },
         "slug": {
           "name": "slug",
@@ -5490,12 +5484,6 @@
           "name": "id",
           "notNull": true,
           "primaryKey": true,
-          "type": "uuid"
-        },
-        "lead": {
-          "name": "lead",
-          "notNull": false,
-          "primaryKey": false,
           "type": "varchar"
         },
         "slug": {
@@ -5638,7 +5626,7 @@
           "name": "parent_id",
           "notNull": true,
           "primaryKey": false,
-          "type": "uuid"
+          "type": "varchar"
         },
         "path": {
           "name": "path",
@@ -5755,7 +5743,7 @@
           "name": "parent_id",
           "notNull": true,
           "primaryKey": false,
-          "type": "uuid"
+          "type": "varchar"
         },
         "path": {
           "name": "path",

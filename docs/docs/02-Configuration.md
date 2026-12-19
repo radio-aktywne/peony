@@ -7,6 +7,18 @@ title: Configuration
 
 You can configure the app at runtime using various environment variables:
 
+- `PEONY__APIS__BEAVER__HOST` -
+  host of the beaver API
+  (default: `localhost`)
+- `PEONY__APIS__BEAVER__PATH` -
+  path of the beaver API
+  (default: ``)
+- `PEONY__APIS__BEAVER__PORT` -
+  port of the beaver API
+  (default: `10500`)
+- `PEONY__APIS__BEAVER__SCHEME` -
+  scheme of the beaver API
+  (default: `http`)
 - `PEONY__DEBUG` -
   enable debug mode
   (default: `true`)
